@@ -1,0 +1,4210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="description" content="Life Processes · Class 10 Biology">
+  <meta name="theme-color" content="#080808">
+  <title>Life Processes · Class 10 Biology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+/* =====================================================================
+   styles.css — Life Processes Learning Platform
+   Design System: Editorial dark, sharp typographic hierarchy,
+   accent-green on near-black. Modular, mobile-first.
+   ===================================================================== */
+
+/* ─── Google Fonts ────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+/* ─── Design Tokens ───────────────────────────────────────────────────── */
+:root {
+  /* Core palette */
+  --bg:          #080808;
+  --surface:     #111111;
+  --surface2:    #181818;
+  --surface3:    #202020;
+  --border:      #242424;
+  --border2:     #303030;
+
+  /* Text hierarchy */
+  --text:        #f0f0f0;
+  --text2:       #a0a0a0;
+  --text3:       #606060;
+
+  /* Accent — sharp biological green */
+  --accent:      #7fff6e;
+  --accent2:     #55ee40;
+  --accent-dim:  rgba(127, 255, 110, 0.10);
+  --accent-dim2: rgba(127, 255, 110, 0.05);
+  --accent-glow: rgba(127, 255, 110, 0.20);
+
+  /* Semantic colors */
+  --red:    #ff6b6b;
+  --yellow: #ffd166;
+  --blue:   #6ec6ff;
+  --purple: #c47fff;
+
+  /* Semantic dim backgrounds */
+  --red-dim:    rgba(255, 107, 107, 0.08);
+  --yellow-dim: rgba(255, 209, 102, 0.08);
+  --blue-dim:   rgba(110, 198, 255, 0.08);
+  --purple-dim: rgba(196, 127, 255, 0.08);
+
+  /* Radii */
+  --radius:  14px;
+  --radius2: 9px;
+  --radius3: 6px;
+
+  /* Font families */
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  /* Layout */
+  --topbar-h:    54px;
+  --bottomnav-h: 62px;
+  --container-max: 680px;
+}
+
+/* ─── Reset & Base ────────────────────────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 15px; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, h5 { font-family: var(--font-display); font-weight: 700; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: var(--font-body); }
+img { max-width: 100%; }
+ul { padding-left: 18px; }
+p + p { margin-top: 10px; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+/* ─── View System ─────────────────────────────────────────────────────── */
+.view { display: none; min-height: 100vh; }
+.view.active { display: block; animation: viewFadeIn 0.25s ease; }
+
+@keyframes viewFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Container ───────────────────────────────────────────────────────── */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 16px 16px calc(var(--bottomnav-h) + 20px);
+}
+
+/* ─── Card ────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* ─── TOPBAR ──────────────────────────────────────────────────────────── */
+.topbar {
+  position: sticky; top: 0; z-index: 100;
+  height: var(--topbar-h);
+  background: rgba(8, 8, 8, 0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px;
+}
+
+.topbar-left { display: flex; align-items: center; gap: 10px; }
+
+.topbar-logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -0.5px;
+}
+.topbar-logo .dot { color: var(--accent); }
+
+.topbar-chapter {
+  font-size: 11px;
+  color: var(--text3);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 3px 10px;
+}
+
+.topbar-right { display: flex; align-items: center; gap: 8px; }
+
+/* Search bar */
+.search-wrap { position: relative; }
+
+.search-input-row {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  padding: 6px 12px;
+  width: 180px;
+  transition: border-color .2s, width .3s;
+}
+.search-input-row:focus-within {
+  border-color: var(--accent);
+  width: 220px;
+}
+.search-icon { font-size: 13px; color: var(--text3); }
+#search-input {
+  background: none; border: none; outline: none;
+  font-size: 13px; color: var(--text); font-family: var(--font-body);
+  width: 100%;
+}
+#search-input::placeholder { color: var(--text3); }
+
+/* Search results dropdown */
+#search-results {
+  position: absolute; top: calc(100% + 8px); right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  width: 320px; max-height: 360px; overflow-y: auto;
+  display: none; z-index: 200;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+#search-results.active { display: block; animation: fadeUp .2s ease; }
+
+.search-result {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+  transition: background .15s;
+}
+.search-result:last-child { border-bottom: none; }
+.search-result:hover { background: var(--surface2); }
+.sr-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+.sr-title { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.sr-snippet { font-size: 12px; color: var(--text3); line-height: 1.5; }
+.sr-meta { font-size: 11px; color: var(--text3); margin-top: 4px; }
+.search-result mark {
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+.search-empty { padding: 20px; text-align: center; color: var(--text3); font-size: 13px; }
+
+.icon-btn {
+  width: 36px; height: 36px;
+  border-radius: var(--radius2);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  transition: all .2s;
+  flex-shrink: 0;
+}
+.icon-btn:hover { background: var(--surface3); color: var(--text); }
+
+/* ─── BOTTOM NAV ──────────────────────────────────────────────────────── */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(8,8,8,0.96);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  height: var(--bottomnav-h);
+}
+.nav-item {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px;
+  font-size: 10px;
+  color: var(--text3);
+  background: none; border: none;
+  transition: color .2s;
+  padding: 0;
+}
+.nav-icon { font-size: 21px; transition: transform .2s; }
+.nav-item.active { color: var(--accent); }
+.nav-item.active .nav-icon { transform: scale(1.1); }
+
+/* ─── BUTTONS ─────────────────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent);
+  color: #000;
+  font-family: var(--font-display);
+  font-weight: 700; font-size: 14px;
+  padding: 10px 22px;
+  border-radius: var(--radius2);
+  border: none;
+  transition: all .2s;
+  line-height: 1.2;
+}
+.btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+.btn-primary:disabled { opacity: .4; transform: none; }
+
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--surface2);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 600; font-size: 14px;
+  padding: 10px 20px;
+  border-radius: var(--radius2);
+  border: 1px solid var(--border2);
+  transition: all .2s;
+}
+.btn-secondary:hover { background: var(--surface3); border-color: var(--text3); }
+.btn-secondary:disabled { opacity: .35; cursor: not-allowed; }
+
+/* ─── DASHBOARD ───────────────────────────────────────────────────────── */
+.hero-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 14px;
+  position: relative; overflow: hidden;
+}
+.hero-card::before {
+  content: '';
+  position: absolute; top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(127,255,110,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-label {
+  font-size: 10px; font-weight: 600;
+  color: var(--accent); letter-spacing: 1.5px; text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.hero-title { font-size: 27px; line-height: 1.15; margin-bottom: 18px; }
+
+.hero-meta { display: flex; gap: 20px; margin-bottom: 18px; }
+.hero-stat { display: flex; flex-direction: column; gap: 2px; }
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 800; color: var(--accent);
+}
+.hero-stat-label { font-size: 11px; color: var(--text3); }
+
+.progress-section { margin-bottom: 18px; }
+.progress-label {
+  display: flex; justify-content: space-between;
+  font-size: 12px; color: var(--text3); margin-bottom: 6px;
+}
+.progress-bar {
+  height: 5px; background: var(--surface3);
+  border-radius: 3px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; background: var(--accent); border-radius: 3px;
+  transition: width .6s cubic-bezier(.4,0,.2,1);
+}
+
+/* Quick stats */
+.quick-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 8px; margin-bottom: 16px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  padding: 12px;
+  text-align: center;
+}
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 20px; font-weight: 800; color: var(--accent);
+}
+.stat-lbl { font-size: 10px; color: var(--text3); margin-top: 2px; }
+
+/* Section header */
+.section-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 12px;
+}
+.section-title { font-size: 15px; font-weight: 700; }
+.section-link { font-size: 12px; color: var(--accent); cursor: pointer; }
+
+/* Landmark cards */
+.landmark-list { display: flex; flex-direction: column; gap: 8px; }
+
+.landmark-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex; align-items: center; gap: 14px;
+  cursor: pointer;
+  transition: all .2s;
+  position: relative; overflow: hidden;
+}
+.landmark-card:hover { background: var(--surface2); border-color: var(--border2); }
+.landmark-card.completed { border-color: rgba(127,255,110,0.28); }
+.landmark-card.completed::after {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px; background: var(--accent); border-radius: 2px 0 0 2px;
+}
+.landmark-card.active-lm { border-color: rgba(255,209,102,0.35); }
+
+.landmark-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.landmark-card.completed .landmark-icon {
+  background: var(--accent-dim); border-color: rgba(127,255,110,0.3);
+}
+
+.landmark-info { flex: 1; }
+.landmark-name { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.landmark-sub { display: flex; align-items: center; gap: 8px; }
+.lm-progress-bar {
+  flex: 1; height: 3px; background: var(--surface3); border-radius: 2px;
+}
+.lm-progress-fill { height: 100%; background: var(--accent); border-radius: 2px; }
+.landmark-sub span { font-size: 11px; color: var(--text3); flex-shrink: 0; }
+
+.landmark-badge {
+  flex-shrink: 0; padding: 4px 10px;
+  border-radius: 20px; font-size: 11px; font-weight: 600;
+}
+.badge-done { background: var(--accent-dim); color: var(--accent); }
+.badge-active { background: var(--yellow-dim); color: var(--yellow); }
+.badge-locked { background: var(--surface2); color: var(--text3); }
+
+/* ─── CONCEPT LIST (Learn view) ────────────────────────────────────────── */
+.concept-group-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 4px 8px;
+}
+.cgh-left { display: flex; align-items: center; gap: 8px; }
+.cgh-icon { font-size: 18px; }
+.cgh-name { font-family: var(--font-display); font-size: 14px; font-weight: 700; }
+.cgh-count { font-size: 12px; color: var(--text3); }
+
+.concept-list-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  display: flex; align-items: center; gap: 12px;
+  cursor: pointer;
+  transition: all .2s;
+  margin-bottom: 8px;
+}
+.concept-list-item:hover { background: var(--surface2); border-color: var(--border2); }
+.concept-list-item.done { border-color: rgba(127,255,110,0.2); }
+
+.cli-num {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 700; font-size: 13px;
+  flex-shrink: 0;
+}
+.cli-num.done {
+  background: var(--accent-dim); border-color: rgba(127,255,110,0.3); color: var(--accent);
+}
+
+.cli-info { flex: 1; }
+.cli-name { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.cli-sub { font-size: 12px; color: var(--text3); }
+.cli-right { flex-shrink: 0; }
+.cli-tick { color: var(--accent); font-size: 16px; font-weight: 700; }
+.cli-time { font-size: 11px; color: var(--text3); }
+.exam-star { font-size: 12px; }
+
+/* ─── CONCEPT VIEWER ──────────────────────────────────────────────────── */
+/* Sticky nav */
+.concept-nav {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 0; padding: 10px 16px;
+  background: rgba(8,8,8,0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: var(--topbar-h); z-index: 80;
+}
+.back-btn {
+  width: 36px; height: 36px;
+  border-radius: var(--radius2);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+  transition: all .2s;
+}
+.back-btn:hover { background: var(--surface3); color: var(--text); }
+
+.concept-nav-info { flex: 1; overflow: hidden; }
+.concept-nav-title {
+  font-size: 13px; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.concept-nav-lm { font-size: 11px; color: var(--text3); }
+.concept-progress-mini { font-size: 12px; color: var(--accent); font-weight: 600; flex-shrink: 0; }
+
+/* Thin progress strip */
+.concept-progress-strip {
+  height: 3px; background: var(--surface3);
+}
+.concept-progress-fill {
+  height: 100%; background: var(--accent);
+  transition: width .4s ease;
+}
+
+/* Concept header card */
+.concept-header {
+  padding: 20px;
+  margin: 14px 16px 12px;
+  position: relative;
+}
+.concept-header-meta {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.concept-title { font-size: 23px; line-height: 1.2; margin-bottom: 6px; }
+.concept-subtitle { font-size: 14px; color: var(--text2); margin-bottom: 12px; }
+
+.concept-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.concept-tag-pill {
+  font-size: 10px; color: var(--text3);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 20px; padding: 3px 8px;
+}
+
+.concept-difficulty { font-size: 12px; font-weight: 500; }
+.concept-time { font-size: 12px; color: var(--text3); }
+
+/* Bookmark button */
+.bookmark-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: none; border: 1px solid var(--border);
+  border-radius: var(--radius3);
+  padding: 6px 12px;
+  font-size: 12px; color: var(--text3);
+  transition: all .2s;
+}
+.bookmark-btn:hover { border-color: var(--accent); color: var(--accent); }
+.bookmark-btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+
+/* Concept body section */
+.concept-section {
+  padding: 20px;
+  margin: 0 16px 12px;
+  animation: fadeUp .3s ease backwards;
+}
+.concept-section-title {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text3); margin-bottom: 14px;
+}
+.concept-body { font-size: 14px; color: var(--text2); line-height: 1.8; }
+.concept-body p { margin-bottom: 10px; }
+.concept-body p:last-child { margin-bottom: 0; }
+.concept-body strong { color: var(--text); font-weight: 500; }
+.concept-body ul { margin: 8px 0; }
+.concept-body li { margin-bottom: 6px; }
+
+/* Diagram */
+.concept-diagram-wrap {
+  margin: 0 16px 12px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  text-align: center;
+}
+.concept-diagram { max-width: 100%; display: block; margin: 0 auto; }
+.diagram-label {
+  padding: 8px; font-size: 12px; color: var(--text3);
+  border-top: 1px solid var(--border);
+}
+
+/* Highlight boxes */
+.box-important, .box-tip, .box-formula, .box-example {
+  border-radius: var(--radius2);
+  padding: 14px;
+  margin: 14px 0;
+}
+.box-important { background: var(--red-dim);    border: 1px solid rgba(255,107,107,0.22); }
+.box-tip        { background: var(--accent-dim2); border: 1px solid rgba(127,255,110,0.18); }
+.box-formula    { background: var(--blue-dim);   border: 1px solid rgba(110,198,255,0.20); }
+.box-example    { background: var(--purple-dim); border: 1px solid rgba(196,127,255,0.20); }
+
+.box-label {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px;
+}
+.box-important .box-label { color: var(--red); }
+.box-tip       .box-label { color: var(--accent); }
+.box-formula   .box-label { color: var(--blue); }
+.box-example   .box-label { color: var(--purple); }
+
+.box-text {
+  font-size: 14px; line-height: 1.7;
+  font-family: var(--font-body);
+}
+.box-formula .box-text { font-family: 'Courier New', monospace; font-size: 13.5px; color: var(--blue); }
+
+/* Exam badge */
+.exam-badge {
+  display: inline-block;
+  background: var(--yellow-dim);
+  border: 1px solid rgba(255,209,102,0.3);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 11px; font-weight: 600; color: var(--yellow);
+}
+
+/* Concept footer */
+.concept-footer {
+  display: flex; gap: 10px;
+  padding: 16px;
+}
+.concept-footer .btn-primary,
+.concept-footer .btn-secondary { flex: 1; justify-content: center; }
+
+/* ─── QUIZ ─────────────────────────────────────────────────────────────── */
+.quiz-section {
+  padding: 20px;
+  margin: 0 16px 12px;
+}
+.quiz-section.retry-quiz { border-color: rgba(255,107,107,0.3); }
+
+.quiz-header {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 18px;
+}
+.quiz-icon { font-size: 20px; }
+.quiz-title { font-size: 15px; font-weight: 700; flex: 1; }
+.quiz-count { font-size: 12px; color: var(--text3); }
+
+.quiz-q { margin-bottom: 20px; }
+.quiz-q:last-child { margin-bottom: 0; }
+.quiz-q.answered .quiz-options { pointer-events: none; }
+
+.quiz-q-meta { display: flex; gap: 8px; margin-bottom: 8px; }
+.q-difficulty { font-size: 11px; font-weight: 600; }
+
+.quiz-q-text {
+  font-size: 14px; font-weight: 500; color: var(--text);
+  margin-bottom: 10px; line-height: 1.5;
+}
+
+.quiz-options { display: flex; flex-direction: column; gap: 7px; }
+.quiz-option {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  padding: 10px 14px;
+  font-size: 13px; color: var(--text2);
+  text-align: left;
+  transition: all .18s;
+  line-height: 1.4;
+}
+.quiz-option:hover:not(:disabled) { border-color: var(--border2); color: var(--text); background: var(--surface3); }
+.quiz-option.correct { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+.quiz-option.wrong   { background: var(--red-dim);    border-color: var(--red);    color: var(--red); }
+.quiz-option:disabled { cursor: default; }
+
+.quiz-feedback {
+  font-size: 13px; line-height: 1.5;
+  padding: 10px 14px; border-radius: var(--radius2);
+  margin-top: 10px; display: none;
+}
+.quiz-feedback.show { display: flex; align-items: flex-start; gap: 8px; }
+.quiz-feedback.correct { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(127,255,110,0.2); }
+.quiz-feedback.wrong   { background: var(--red-dim);    color: var(--red);    border: 1px solid rgba(255,107,107,0.2); }
+.quiz-feedback.animate-in { animation: fadeUp .25s ease; }
+.fb-icon { flex-shrink: 0; font-weight: 700; }
+
+/* ─── PRACTICE ─────────────────────────────────────────────────────────── */
+.practice-filters {
+  display: flex; gap: 7px; overflow-x: auto;
+  padding-bottom: 4px; margin-bottom: 14px;
+  scrollbar-width: none;
+}
+.practice-filters::-webkit-scrollbar { display: none; }
+
+.filter-btn {
+  flex-shrink: 0;
+  padding: 6px 14px; border-radius: 20px;
+  font-size: 12px; font-weight: 500;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text3);
+  transition: all .2s;
+}
+.filter-btn.active {
+  background: var(--accent-dim);
+  border-color: rgba(127,255,110,0.4);
+  color: var(--accent);
+}
+
+.pq-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 10px;
+}
+.pq-meta { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+
+.pq-type {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 20px;
+}
+.type-mcq   { background: var(--blue-dim);   color: var(--blue); }
+.type-short { background: var(--purple-dim); color: var(--purple); }
+.type-long  { background: var(--yellow-dim); color: var(--yellow); }
+
+.pq-marks { font-size: 11px; color: var(--text3); }
+.pq-question { font-size: 14px; color: var(--text); line-height: 1.6; margin-bottom: 14px; }
+
+.pq-show-ans {
+  background: none; border: 1px solid var(--border2);
+  border-radius: var(--radius2); padding: 7px 14px;
+  font-size: 12px; color: var(--text3); transition: all .2s;
+}
+.pq-show-ans:hover { border-color: var(--accent); color: var(--accent); }
+.pq-answer {
+  margin-top: 12px; padding: 12px;
+  background: var(--surface2); border-radius: var(--radius2);
+  font-size: 13px; color: var(--text2); line-height: 1.7; display: none;
+}
+.pq-answer.show { display: block; animation: fadeUp .2s ease; }
+
+/* ─── REVISION ─────────────────────────────────────────────────────────── */
+.revision-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;
+}
+.rev-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px;
+  cursor: pointer; transition: all .2s;
+}
+.rev-card:hover { background: var(--surface2); border-color: var(--border2); transform: translateY(-1px); }
+.rev-card-icon { font-size: 26px; margin-bottom: 8px; }
+.rev-card-title { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+.rev-card-sub { font-size: 12px; color: var(--text3); }
+.rev-section-title { font-size: 16px; margin-bottom: 14px; }
+
+/* Flashcards */
+.flashcard-container { perspective: 1200px; margin-bottom: 14px; }
+.flashcard {
+  width: 100%; height: 200px; position: relative;
+  transform-style: preserve-3d;
+  transition: transform .5s cubic-bezier(.4,0,.2,1);
+  cursor: pointer;
+}
+.flashcard.flipped { transform: rotateY(180deg); }
+.flashcard-face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px; text-align: center;
+}
+.flashcard-front {
+  background: var(--surface); border: 1px solid var(--border);
+  flex-direction: column;
+}
+.flashcard-back {
+  background: var(--accent-dim); border: 1px solid rgba(127,255,110,0.25);
+  transform: rotateY(180deg);
+}
+.fc-label { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+.fc-q { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.fc-a { font-size: 14px; color: var(--text); line-height: 1.6; }
+.fc-hint { font-size: 12px; color: var(--text3); text-align: center; margin-bottom: 8px; }
+
+.flashcard-nav { display: flex; gap: 10px; justify-content: center; }
+.flashcard-nav button {
+  padding: 8px 24px; border-radius: var(--radius2);
+  border: 1px solid var(--border2); background: var(--surface2);
+  color: var(--text2); font-size: 13px; transition: all .2s;
+}
+.flashcard-nav button:hover { background: var(--surface3); color: var(--text); }
+.flashcard-nav button:disabled { opacity: .3; cursor: default; }
+
+/* ─── AI CHAT ──────────────────────────────────────────────────────────── */
+.chat-container {
+  display: flex; flex-direction: column;
+  height: calc(100vh - var(--topbar-h) - var(--bottomnav-h));
+}
+.chat-messages {
+  flex: 1; overflow-y: auto;
+  padding: 16px;
+  display: flex; flex-direction: column;
+  gap: 14px;
+}
+.chat-msg { max-width: 88%; animation: fadeUp .25s ease; }
+.chat-msg.user { align-self: flex-end; }
+.chat-msg.ai   { align-self: flex-start; }
+
+.msg-bubble {
+  padding: 12px 16px; border-radius: 12px;
+  font-size: 14px; line-height: 1.65;
+}
+.msg-bubble p { margin: 0; }
+.msg-bubble p + p { margin-top: 8px; }
+.msg-bubble strong { color: var(--text); font-weight: 500; }
+
+.chat-msg.user .msg-bubble {
+  background: var(--accent-dim);
+  border: 1px solid rgba(127,255,110,0.22);
+  color: var(--text);
+  border-bottom-right-radius: 4px;
+}
+.chat-msg.ai .msg-bubble {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  border-bottom-left-radius: 4px;
+}
+.msg-meta { font-size: 11px; color: var(--text3); margin-top: 4px; padding: 0 4px; }
+.chat-msg.user .msg-meta { text-align: right; }
+
+/* Typing indicator */
+.typing-indicator .msg-bubble {
+  display: flex; align-items: center; gap: 5px; padding: 14px 16px;
+}
+.typing-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--text3);
+  animation: typingBounce 1.2s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: .2s; }
+.typing-dot:nth-child(3) { animation-delay: .4s; }
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30%            { transform: translateY(-5px); }
+}
+
+/* Chat input area */
+.chat-input-area {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+.quick-prompts {
+  display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px;
+  scrollbar-width: none;
+}
+.quick-prompts::-webkit-scrollbar { display: none; }
+.quick-prompt {
+  flex-shrink: 0; padding: 5px 12px; border-radius: 20px;
+  background: var(--surface2); border: 1px solid var(--border);
+  font-size: 11px; color: var(--text3); cursor: pointer; transition: all .2s;
+  white-space: nowrap;
+}
+.quick-prompt:hover { border-color: var(--accent); color: var(--accent); }
+
+.chat-input-row { display: flex; gap: 8px; align-items: flex-end; }
+#chat-input {
+  flex: 1; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius2); padding: 10px 14px;
+  font-size: 14px; color: var(--text); font-family: var(--font-body);
+  resize: none; height: 44px; max-height: 120px;
+  transition: border-color .2s; overflow: hidden;
+}
+#chat-input:focus { outline: none; border-color: var(--accent); }
+#chat-input::placeholder { color: var(--text3); }
+
+.chat-send {
+  width: 44px; height: 44px; border-radius: var(--radius2);
+  background: var(--accent); border: none; color: #000;
+  font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: all .2s;
+}
+.chat-send:hover { background: var(--accent2); transform: scale(1.05); }
+
+/* ─── PROGRESS VIEW ────────────────────────────────────────────────────── */
+.progress-overview {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px;
+  text-align: center; margin-bottom: 14px;
+}
+.circle-progress {
+  width: 110px; height: 110px; margin: 0 auto 16px; position: relative;
+}
+.circle-progress svg { transform: rotate(-90deg); }
+.circle-bg  { fill: none; stroke: var(--surface3); stroke-width: 8; }
+.circle-fill {
+  fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: round;
+  transition: stroke-dashoffset .8s cubic-bezier(.4,0,.2,1);
+  stroke-dasharray: 264;
+}
+.circle-label {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 22px; font-weight: 800;
+}
+#prog-summary { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+
+.prog-stats-row {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 10px; margin-bottom: 14px;
+}
+
+.milestone-list { display: flex; flex-direction: column; gap: 8px; }
+.milestone-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.milestone-icon { font-size: 22px; flex-shrink: 0; }
+.milestone-info { flex: 1; }
+.milestone-name { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.milestone-bar { height: 4px; background: var(--surface3); border-radius: 2px; overflow: hidden; }
+.milestone-bar-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width .5s ease; }
+.milestone-pct { font-size: 12px; color: var(--text3); flex-shrink: 0; }
+
+/* ─── MODAL (Landmark) ─────────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: flex-end;
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s;
+}
+.modal-overlay.show { opacity: 1; pointer-events: auto; }
+
+.modal-sheet {
+  width: 100%; max-width: var(--container-max); margin: 0 auto;
+  background: var(--surface);
+  border-radius: 20px 20px 0 0;
+  border-top: 1px solid var(--border);
+  padding: 20px 18px;
+  transform: translateY(100%);
+  transition: transform .3s cubic-bezier(.4,0,.2,1);
+  max-height: 85vh; overflow-y: auto;
+}
+.modal-overlay.show .modal-sheet { transform: translateY(0); }
+.modal-handle {
+  width: 36px; height: 4px; background: var(--border2); border-radius: 2px;
+  margin: 0 auto 18px;
+}
+.modal-title { font-size: 18px; margin-bottom: 4px; }
+.modal-sub { font-size: 13px; color: var(--text3); margin-bottom: 18px; }
+
+/* ─── COMPLETION OVERLAY ───────────────────────────────────────────────── */
+.completion-overlay {
+  position: fixed; inset: 0; z-index: 300;
+  background: rgba(0,0,0,0.88);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s;
+}
+.completion-overlay.show { opacity: 1; pointer-events: auto; }
+.completion-card {
+  background: var(--surface); border: 1px solid rgba(127,255,110,0.3);
+  border-radius: 20px; padding: 36px 28px;
+  text-align: center; max-width: 320px; width: 90%;
+  animation: bounceIn .4s cubic-bezier(.34,1.56,.64,1);
+}
+.completion-emoji { font-size: 52px; margin-bottom: 16px; }
+.completion-title { font-size: 24px; margin-bottom: 8px; }
+.completion-sub { font-size: 14px; color: var(--text2); margin-bottom: 28px; line-height: 1.5; }
+
+@keyframes bounceIn {
+  from { transform: scale(.75); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+/* ─── EMPTY STATE ──────────────────────────────────────────────────────── */
+.empty-state {
+  text-align: center; padding: 48px 20px;
+  color: var(--text3); font-size: 14px;
+}
+.empty-icon { font-size: 42px; margin-bottom: 12px; }
+
+/* ─── ANIMATIONS (shared) ──────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Staggered card animations */
+.concept-section:nth-child(1) { animation-delay: .04s; }
+.concept-section:nth-child(2) { animation-delay: .08s; }
+.concept-section:nth-child(3) { animation-delay: .12s; }
+.quiz-section { animation: fadeUp .3s .16s ease backwards; }
+
+/* ─── RESPONSIVE ──────────────────────────────────────────────────────── */
+@media (min-width: 520px) {
+  .revision-grid { grid-template-columns: repeat(3, 1fr); }
+  .quick-stats   { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 380px) {
+  .hero-title { font-size: 22px; }
+  .quick-stats { grid-template-columns: repeat(2, 1fr); }
+  .search-input-row { width: 140px; }
+  .search-input-row:focus-within { width: 160px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+  </style>
+  <style>
+    #app-boot-overlay{position:fixed;inset:0;z-index:9999;background:#080808;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:16px;font-family:sans-serif;transition:opacity .4s ease;}
+    #app-boot-overlay.hidden{opacity:0;pointer-events:none;}
+    .boot-spinner{width:36px;height:36px;border-radius:50%;
+      border:3px solid #242424;border-top-color:#7fff6e;
+      animation:spin .8s linear infinite;}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .boot-text{color:#606060;font-size:13px;}
+  </style>
+</head>
+<body>
+<!--
+  Boot overlay — visible while JS loads, hidden by app.js on success.
+  If JS never loads (file:// protocol, missing file, browser error),
+  the spinner stays and the error panel is revealed by the onerror handler.
+-->
+<div id="app-boot-overlay">
+  <div class="boot-spinner"></div>
+  <div class="boot-text">Loading Life Processes…</div>
+  <div id="boot-error" class="boot-error" style="display:none"></div>
+</div>
+
+<!-- TOPBAR — sticky header with logo, search, and progress icon
+     ═══════════════════════════════════════════════════════════════════ -->
+<header class="topbar">
+  <div class="topbar-left">
+    <!-- Dynamic subject label — set by app.js from JSON -->
+    <div class="topbar-logo"><span id="topbar-subject">bio</span><span class="dot">.</span></div>
+    <div class="topbar-chapter" id="topbar-chapter">Loading…</div>
+  </div>
+
+  <div class="topbar-right">
+    <!-- Search bar (sits in topbar for mobile-friendly quick access) -->
+    <div class="search-wrap">
+      <div class="search-input-row">
+        <span class="search-icon">⌕</span>
+        <input type="search" id="search-input" placeholder="Search concepts…" autocomplete="off" spellcheck="false">
+      </div>
+      <!-- Results dropdown — populated by app.js handleSearch() -->
+      <div id="search-results"></div>
+    </div>
+
+    <!-- Progress shortcut icon -->
+    <button class="icon-btn" onclick="showView('view-progress')" title="View Progress" aria-label="Progress">📊</button>
+  </div>
+</header>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     VIEW: DASHBOARD — chapter hero, quick stats, landmark overview
+     ═══════════════════════════════════════════════════════════════════ -->
+<div id="view-dashboard" class="view active" role="main" aria-label="Dashboard">
+  <div class="container">
+
+    <!-- Chapter hero card -->
+    <div class="hero-card">
+      <div class="hero-label">Chapter 5 · Biology</div>
+      <h1 class="hero-title">Life Processes</h1>
+      <div class="hero-meta">
+        <div class="hero-stat">
+          <div class="hero-stat-num" id="dash-done-count">0</div>
+          <div class="hero-stat-label">Done</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">20</div>
+          <div class="hero-stat-label">Total</div>
+        </div>
+      </div>
+      <!-- Chapter-wide progress bar -->
+      <div class="progress-section">
+        <div class="progress-label">
+          <span>Chapter Progress</span>
+          <span id="dash-pct">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="dash-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="continueLearning()">▶ Continue Learning</button>
+    </div>
+
+    <!-- Quick stats row: streak / quizzes / bookmarks / accuracy -->
+    <div class="quick-stats">
+      <div class="stat-card">
+        <div class="stat-num" id="qs-streak">1</div>
+        <div class="stat-lbl">Streak 🔥</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="qs-quiz">0</div>
+        <div class="stat-lbl">Correct ✅</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="qs-bookmarks">0</div>
+        <div class="stat-lbl">Saved 🔖</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="qs-accuracy">—</div>
+        <div class="stat-lbl">Accuracy</div>
+      </div>
+    </div>
+
+    <!-- Landmark overview list (rendered by app.js renderDashboard) -->
+    <div class="section-header">
+      <div class="section-title">Landmarks</div>
+      <div class="section-link" onclick="showView('view-learn')">See all →</div>
+    </div>
+    <div class="landmark-list" id="landmark-list">
+      <!-- Populated by JavaScript -->
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     VIEW: LEARN — full concept list grouped by landmark
+     ═══════════════════════════════════════════════════════════════════ -->
+<div id="view-learn" class="view" role="main" aria-label="Learn">
+  <div class="container">
+    <h2 style="font-size:20px;margin-bottom:4px;">All Concepts</h2>
+    <p style="font-size:13px;color:var(--text3);margin-bottom:16px;">Tap any concept to start learning.</p>
+    <!-- Concept list — rendered by app.js renderConceptList() -->
+    <div id="concept-list"></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     VIEW: CONCEPT — individual concept learning page
+     The ConceptViewer component renders everything inside #concept-mount.
+     This view has its own sticky nav (rendered inside the component).
+     ═══════════════════════════════════════════════════════════════════ -->
+<div id="view-concept" class="view" role="main" aria-label="Concept">
+  <!-- ConceptViewer.render() fills this container entirely -->
+  <div id="concept-mount"></div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     VIEW: PRACTICE — practice questions with filter tabs
+     ═══════════════════════════════════════════════════════════════════ -->
+<div id="view-practice" class="view" role="main" aria-label="Practice">
+  <div class="container">
+    <h2 style="font-size:20px;margin-bottom:14px;">Practice Questions</h2>
+
+    <!-- Filter chips: All / MCQ / Short / Long / Exam Tips / Retry (adaptive) -->
+    <div class="practice-filters" role="tablist">
+      <button class="filter-btn active" data-filter="all"   role="tab">All</button>
+      <button class="filter-btn"        data-filter="mcq"   role="tab">MCQ</button>
+      <button class="filter-btn"        data-filter="short" role="tab">Short Ans</button>
+      <button class="filter-btn"        data-filter="long"  role="tab">Long Ans</button>
+      <button class="filter-btn"        data-filter="exam"  role="tab">⭐ Exam Tips</button>
+      <button class="filter-btn"        data-filter="retry" role="tab">🔁 Retry Queue</button>
+    </div>
+
+    <!-- Question list — rendered by app.js renderPractice() -->
+    <div id="pq-list"></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     VIEW: REVISION — flashcards, summary, formulas
+     ═══════════════════════════════════════════════════════════════════ -->
+<div id="view-revision" class="view" role="main" aria-label="Revision">
+  <div class="container">
+    <h2 style="font-size:20px;margin-bottom:14px;">Quick Revision</h2>
+
+    <!-- Three revision mode cards -->
+    <div class="revision-grid">
+      <div class="rev-card" id="btn-flashcards">
+        <div class="rev-card-icon">🃏</div>
+        <div class="rev-card-title">Flashcards</div>
+        <div class="rev-card-sub">Key terms & definitions</div>
+      </div>
+      <div class="rev-card" id="btn-summary">
+        <div class="rev-card-icon">📋</div>
+        <div class="rev-card-title">Summary</div>
+        <div class="rev-card-sub">Chapter at a glance</div>
+      </div>
+      <div class="rev-card" id="btn-formulas">
+        <div class="rev-card-icon">🧪</div>
+        <div class="rev-card-title">Formulas</div>
+        <div class="rev-card-sub">Key reactions & equations</div>
+      </div>
+    </div>
+
+    <!-- Revision content area — populated by renderFlashcards/Summary/Formulas -->
+    <div id="revision-content"></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     VIEW: AI CHAT — real AI tutor powered by Anthropic Claude API
+     ═══════════════════════════════════════════════════════════════════ -->
+<div id="view-chat" class="view" role="main" aria-label="AI Tutor">
+  <div class="chat-container">
+
+    <!-- Message thread -->
+    <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
+      <!-- Welcome message (static, shown on first load) -->
+      <div class="chat-msg ai">
+        <div class="msg-bubble">
+          👋 Hi! I'm your <strong>AI Biology Tutor</strong> for Life Processes.<br><br>
+          Ask me anything — doubts, step-by-step explanations, formula help, or exam tips. I'm powered by Claude AI and I know this chapter inside out!
+        </div>
+        <div class="msg-meta">Bio Tutor · Now</div>
+      </div>
+    </div>
+
+    <!-- Input area: quick-prompt chips + textarea + send button -->
+    <div class="chat-input-area">
+      <!-- Quick-prompt shortcuts -->
+      <div class="quick-prompts">
+        <div class="quick-prompt" data-prompt="What is photosynthesis?">What is photosynthesis?</div>
+        <div class="quick-prompt" data-prompt="Explain aerobic respiration">Aerobic respiration</div>
+        <div class="quick-prompt" data-prompt="How does the human heart work?">How heart works?</div>
+        <div class="quick-prompt" data-prompt="What are nephrons?">What are nephrons?</div>
+        <div class="quick-prompt" data-prompt="Difference between xylem and phloem">Xylem vs Phloem</div>
+        <div class="quick-prompt" data-prompt="Why do we get muscle cramps?">Muscle cramps?</div>
+      </div>
+
+      <!-- Message input row -->
+      <div class="chat-input-row">
+        <textarea
+          id="chat-input"
+          class="chat-input"
+          placeholder="Ask a doubt about Life Processes…"
+          rows="1"
+          aria-label="Type your question"
+        ></textarea>
+        <button class="chat-send" id="btn-chat-send" aria-label="Send message">➤</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     VIEW: PROGRESS — circular progress ring + landmark milestones
+     ═══════════════════════════════════════════════════════════════════ -->
+<div id="view-progress" class="view" role="main" aria-label="Progress">
+  <div class="container">
+    <h2 style="font-size:20px;margin-bottom:14px;">My Progress</h2>
+
+    <!-- Circular progress overview -->
+    <div class="progress-overview">
+      <div class="circle-progress">
+        <svg viewBox="0 0 100 100" width="110" height="110" aria-hidden="true">
+          <circle class="circle-bg"   cx="50" cy="50" r="42"/>
+          <circle class="circle-fill" id="circle-fill" cx="50" cy="50" r="42"
+            stroke-dasharray="264" stroke-dashoffset="264"/>
+        </svg>
+        <div class="circle-label" id="circle-pct" aria-label="Completion percentage">0%</div>
+      </div>
+      <div id="prog-summary" style="font-size:16px;font-weight:600;margin-bottom:4px;">Just getting started!</div>
+    </div>
+
+    <!-- Quick quiz stats row -->
+    <div class="prog-stats-row">
+      <div class="stat-card">
+        <div class="stat-num" id="prog-quiz-correct">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="prog-quiz-accuracy">—</div>
+        <div class="stat-lbl">Accuracy</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="prog-retry-count">0</div>
+        <div class="stat-lbl">To Retry</div>
+      </div>
+    </div>
+
+    <!-- Landmark milestone bars -->
+    <div class="section-header" style="margin-bottom:12px">
+      <div class="section-title">Landmark Progress</div>
+    </div>
+    <div class="milestone-list" id="milestone-list">
+      <!-- Rendered by app.js renderProgressView() -->
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     LANDMARK MODAL — bottom sheet with concept list for a landmark
+     ═══════════════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="lm-modal" onclick="closeLMModal(event)" role="dialog" aria-modal="true">
+  <div class="modal-sheet">
+    <div class="modal-handle" aria-hidden="true"></div>
+    <!-- Content rendered by app.js openLandmarkModal() -->
+    <div id="lm-modal-content"></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     COMPLETION OVERLAY — celebration screen after concept/landmark done
+     ═══════════════════════════════════════════════════════════════════ -->
+<div class="completion-overlay" id="completion-overlay" role="alertdialog" aria-modal="true">
+  <div class="completion-card">
+    <div id="comp-emoji" class="completion-emoji">🎉</div>
+    <h2 class="completion-title" id="comp-title">Concept Mastered!</h2>
+    <p class="completion-sub"   id="comp-sub">Keep going!</p>
+    <button class="btn-primary" onclick="closeCompletion()">Continue →</button>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     BOTTOM NAVIGATION — persistent tab bar
+     Each button uses data-view to identify its target view.
+     Active state managed by app.js showView().
+     ═══════════════════════════════════════════════════════════════════ -->
+<nav class="bottom-nav" role="navigation" aria-label="Main navigation">
+  <button class="nav-item active" data-view="view-dashboard" aria-label="Home">
+    <span class="nav-icon" aria-hidden="true">🏠</span>Home
+  </button>
+  <button class="nav-item" data-view="view-learn" aria-label="Learn">
+    <span class="nav-icon" aria-hidden="true">📖</span>Learn
+  </button>
+  <button class="nav-item" data-view="view-practice" aria-label="Practice">
+    <span class="nav-icon" aria-hidden="true">✏️</span>Practice
+  </button>
+  <button class="nav-item" data-view="view-revision" aria-label="Revision">
+    <span class="nav-icon" aria-hidden="true">🔄</span>Revise
+  </button>
+  <button class="nav-item" data-view="view-chat" aria-label="AI Tutor">
+    <span class="nav-icon" aria-hidden="true">🤖</span>AI Tutor
+  </button>
+</nav>
+
+
+<!--
+  ═══════════════════════════════════════════════════════════════════
+  SCRIPT — ES Module entry point
+  ─────────────────────────────────────────────────────────────────
+  type="module" automatically:
+    • Defers execution until HTML is fully parsed (no need for defer attr)
+    • Gives the script its own scope (no global pollution)
+    • Enables import/export between component files
+
+  The onerror handler fires if the module itself fails to load
+  (e.g. file not found, file:// protocol, network error).
+  app.js handles its own internal errors and shows them inside the page.
+  ═══════════════════════════════════════════════════════════════════
+-->
+
+
+<script>window.__BUNDLED_DATA={
+  "id": "life-processes",
+  "chapter": "Life Processes",
+  "class": "Class 10",
+  "subject": "Biology",
+  "icon": "🧬",
+  "description": "Explore the fundamental processes that keep all living organisms alive — from nutrition and respiration to transport and excretion.",
+  "totalConcepts": 20,
+  "landmarks": [
+    {
+      "id": 1,
+      "name": "Introduction to Life Processes",
+      "icon": "🌱",
+      "color": "#ff9966",
+      "description": "What is life? What maintenance functions keep organisms alive?",
+      "concepts": [1, 2]
+    },
+    {
+      "id": 2,
+      "name": "Nutrition",
+      "icon": "🍃",
+      "color": "#6ec6ff",
+      "description": "How organisms obtain energy — autotrophic and heterotrophic nutrition.",
+      "concepts": [3, 4, 5, 6, 7, 8]
+    },
+    {
+      "id": 3,
+      "name": "Respiration",
+      "icon": "💨",
+      "color": "#c47fff",
+      "description": "How cells release energy from food — aerobic and anaerobic.",
+      "concepts": [9, 10, 11, 12]
+    },
+    {
+      "id": 4,
+      "name": "Transportation",
+      "icon": "🫀",
+      "color": "#ffd166",
+      "description": "Blood, heart, vessels, xylem and phloem — moving materials around.",
+      "concepts": [13, 14, 15, 16]
+    },
+    {
+      "id": 5,
+      "name": "Excretion",
+      "icon": "🧫",
+      "color": "#7fff6e",
+      "description": "Removing harmful waste products from the body.",
+      "concepts": [17, 18, 19, 20]
+    }
+  ],
+  "concepts": [
+    {
+      "id": 1,
+      "landmark": 1,
+      "title": "What Is Life?",
+      "subtitle": "The molecular definition of living organisms",
+      "difficulty": 1,
+      "estimatedMinutes": 4,
+      "tags": ["basics", "introduction", "molecular"],
+      "keywords": ["life", "living", "molecular movement", "virus", "organized"],
+      "content": "How do we know something is alive? We might say it moves, breathes, or grows — but these criteria alone fall short. A sleeping dog is alive. A plant with coloured leaves is alive. The real indicator of life operates at a microscopic level.\n\nLiving organisms are **well-organised structures**. Because the environment constantly degrades this order, organisms must continuously repair and maintain their structures — and this requires **molecular movement**.\n\nViruses are controversial because they show **no molecular movement** until they infect a cell — hence the debate over whether they are truly alive.",
+      "highlights": [
+        {
+          "type": "important",
+          "label": "Key Idea",
+          "text": "Molecular movement is the defining criterion for life — not visible movement, breathing, or growth. This is the most precise scientific definition."
+        },
+        {
+          "type": "tip",
+          "label": "Exam Tip",
+          "text": "Molecular movement is often the correct answer in 1-mark MCQs asking 'which best defines a living organism?'"
+        }
+      ],
+      "diagram": null,
+      "quiz": [
+        {
+          "id": "q1_1",
+          "question": "Which of the following is the best indicator of life at the molecular level?",
+          "options": ["Visible movement", "Breathing", "Molecular movement", "Growth"],
+          "correct": 2,
+          "difficulty": 1,
+          "explanation": "Molecular movement is considered the true indicator of life even at the cellular level. Visible movement, breathing, and growth are consequences, not the root definition."
+        },
+        {
+          "id": "q1_2",
+          "question": "Why are viruses considered controversial as living organisms?",
+          "options": ["They are too small to be seen", "They show no molecular movement outside host cells", "They don't have cells", "They don't reproduce at all"],
+          "correct": 1,
+          "difficulty": 2,
+          "explanation": "Viruses show molecular movement only when they infect a host cell, making their classification as living organisms scientifically controversial."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "landmark": 1,
+      "title": "What Are Life Processes?",
+      "subtitle": "Essential maintenance functions for survival",
+      "difficulty": 1,
+      "estimatedMinutes": 4,
+      "tags": ["basics", "introduction", "overview"],
+      "keywords": ["life processes", "nutrition", "respiration", "transportation", "excretion", "maintenance"],
+      "content": "Even when you're sitting still or sleeping, your body is working non-stop. These background maintenance activities are called **life processes**.\n\nAll organisms need energy from outside themselves. The major life processes are:\n\n- **Nutrition** — obtaining energy from outside\n- **Respiration** — releasing energy from food within cells\n- **Transportation** — moving materials within the body\n- **Excretion** — removing harmful waste products\n\nAll life processes require **energy**, which must come from an outside source (food). Without these processes running continuously, the organised structure of the organism breaks down irreversibly.",
+      "highlights": [
+        {
+          "type": "formula",
+          "label": "Definition",
+          "text": "Life Processes = All maintenance functions that prevent breakdown of the living organism's ordered molecular structure."
+        },
+        {
+          "type": "tip",
+          "label": "Remember",
+          "text": "Locomotion (movement) is NOT a life process — a non-moving plant is still alive. But nutrition, respiration, transport, and excretion are universally essential."
+        }
+      ],
+      "diagram": null,
+      "quiz": [
+        {
+          "id": "q2_1",
+          "question": "Which of the following is NOT considered an essential life process?",
+          "options": ["Nutrition", "Respiration", "Locomotion", "Excretion"],
+          "correct": 2,
+          "difficulty": 1,
+          "explanation": "Locomotion (physical movement) is not essential for life — plants don't move yet are very much alive. Nutrition, respiration, and excretion are universally essential to all living organisms."
+        },
+        {
+          "id": "q2_2",
+          "question": "Why is diffusion alone insufficient to meet the oxygen requirements of multicellular organisms?",
+          "options": ["Diffusion is too fast", "Not all cells are in direct contact with the environment", "Oxygen is insoluble in cells", "Cells do not need oxygen"],
+          "correct": 1,
+          "difficulty": 2,
+          "explanation": "In multicellular organisms, inner cells cannot directly access environmental oxygen. This is why specialised transport systems (like blood and haemoglobin) evolved."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "landmark": 2,
+      "title": "Types of Nutrition",
+      "subtitle": "Autotrophic vs heterotrophic modes of obtaining food",
+      "difficulty": 1,
+      "estimatedMinutes": 5,
+      "tags": ["nutrition", "autotroph", "heterotroph"],
+      "keywords": ["autotrophic", "heterotrophic", "saprotrophic", "parasitic", "photosynthesis", "fungi", "cuscuta"],
+      "content": "All organisms need energy and raw materials, but they obtain them in fundamentally different ways.\n\n**Autotrophs** — green plants and some bacteria. They use sunlight and simple inorganic raw materials (CO₂ and water) to synthesise food.\n\n**Heterotrophs** — animals, fungi, and parasites. They depend (directly or indirectly) on autotrophs for organic nutrition.\n\nWithin heterotrophic nutrition there are further subdivisions: **Saprotrophic** organisms like fungi secrete digestive enzymes outside their body and absorb the broken-down molecules. **Parasites** like cuscuta (a plant) and tapeworms derive nutrition from a living host without immediately killing it.",
+      "highlights": [
+        {
+          "type": "formula",
+          "label": "Two Modes of Nutrition",
+          "text": "AUTOTROPHIC: CO₂ + H₂O + Sunlight + Chlorophyll → Glucose + O₂\nHETEROTROPHIC: Obtain energy by consuming complex organic matter made by autotrophs."
+        },
+        {
+          "type": "example",
+          "label": "Examples",
+          "text": "Fungi (bread mould) = saprotrophic. Cuscuta, tapeworm = parasitic. Amoeba, humans = holozoic (ingestion then digestion)."
+        }
+      ],
+      "diagram": null,
+      "quiz": [
+        {
+          "id": "q3_1",
+          "question": "Organisms that synthesise their own food using sunlight are called:",
+          "options": ["Heterotrophs", "Autotrophs", "Parasites", "Saprotrophs"],
+          "correct": 1,
+          "difficulty": 1,
+          "explanation": "Autotrophs (from Greek 'auto' = self, 'trophos' = feeder) synthesise food using sunlight through photosynthesis. They include green plants and some bacteria."
+        },
+        {
+          "id": "q3_2",
+          "question": "Which organisms break food OUTSIDE their body before absorbing it?",
+          "options": ["Amoeba", "Fungi", "Green plants", "Humans"],
+          "correct": 1,
+          "difficulty": 2,
+          "explanation": "Fungi like bread mould are saprotrophic — they secrete extracellular digestive enzymes to break down food outside, then absorb the simpler molecules."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "landmark": 2,
+      "title": "Photosynthesis",
+      "subtitle": "How plants make food using sunlight, water and CO₂",
+      "difficulty": 2,
+      "estimatedMinutes": 8,
+      "tags": ["nutrition", "photosynthesis", "plants", "exam-important"],
+      "keywords": ["photosynthesis", "chlorophyll", "chloroplast", "stomata", "guard cells", "glucose", "starch", "CO2", "oxygen"],
+      "content": "Photosynthesis is the process by which green plants convert light energy into chemical energy stored in glucose.\n\nThree key events occur:\n1. **Absorption of light energy** by chlorophyll pigment\n2. **Conversion of light → chemical energy** + splitting of water molecules into H₂ and O₂\n3. **Reduction of CO₂** into carbohydrates (glucose)\n\nChlorophyll is found inside **chloroplasts** in plant cells. Only green parts of a leaf produce starch, because only they contain chlorophyll.\n\nUnused carbohydrates are stored as **starch** in plants. In humans, excess energy is stored as **glycogen** — a notable parallel.\n\n**Stomata** — tiny pores on leaves (mainly on the lower surface) that allow CO₂ in and O₂ out. Guard cells control their opening and closing based on water pressure (turgor).",
+      "highlights": [
+        {
+          "type": "formula",
+          "label": "Photosynthesis Equation",
+          "text": "6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O\n(In presence of Chlorophyll + Sunlight)"
+        },
+        {
+          "type": "important",
+          "label": "Remember",
+          "text": "Chlorophyll absorbs light but is found INSIDE chloroplasts. Chloroplasts are only in green parts of plants — this is why variegated (partly non-green) leaves only show starch in green regions."
+        },
+        {
+          "type": "tip",
+          "label": "Exam Tip",
+          "text": "The equation for photosynthesis is extremely high-yield. Learn both reactants and products. Note that water appears on BOTH sides of the equation."
+        }
+      ],
+      "diagram": null,
+      "quiz": [
+        {
+          "id": "q4_1",
+          "question": "Which raw materials are required for photosynthesis?",
+          "options": ["O₂ and H₂O", "CO₂ and H₂O", "CO₂ and N₂", "Glucose and H₂O"],
+          "correct": 1,
+          "difficulty": 1,
+          "explanation": "Photosynthesis requires CO₂ and H₂O as raw materials, along with sunlight as energy source and chlorophyll as the light-absorbing pigment."
+        },
+        {
+          "id": "q4_2",
+          "question": "The opening and closing of stomata is controlled by:",
+          "options": ["Xylem cells", "Chloroplasts", "Guard cells", "Root hair cells"],
+          "correct": 2,
+          "difficulty": 1,
+          "explanation": "Guard cells are specialised kidney-shaped cells flanking each stoma. They swell (open stomata) when water flows in and shrink (close stomata) when water flows out."
+        },
+        {
+          "id": "q4_3",
+          "question": "Carbohydrates are stored as which substance in plants?",
+          "options": ["Glycogen", "Glucose", "Starch", "Cellulose"],
+          "correct": 2,
+          "difficulty": 2,
+          "explanation": "Excess glucose produced in photosynthesis is converted to STARCH for storage in plants. In animals, the equivalent storage form is glycogen."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "landmark": 2,
+      "title": "Nutrition in Amoeba",
+      "subtitle": "How single-celled organisms capture and digest food",
+      "difficulty": 1,
+      "estimatedMinutes": 4,
+      "tags": ["nutrition", "unicellular", "amoeba"],
+      "keywords": ["amoeba", "pseudopodia", "food vacuole", "paramoecium", "cilia", "unicellular"],
+      "content": "Amoeba is a unicellular organism that takes in food using **pseudopodia** — temporary finger-like extensions of the cell surface (literally meaning 'false feet').\n\nThe process works like this:\n1. Pseudopodia extend and surround a food particle\n2. A **food vacuole** forms around the engulfed particle\n3. Digestive enzymes break complex food into simpler molecules inside the vacuole\n4. Simpler molecules diffuse into the cytoplasm for energy\n5. Undigested waste is expelled from any point on the cell surface\n\n**Paramoecium** is also unicellular but has a definite shape — it uses **cilia** covering its surface to move food toward a specific fixed intake spot, unlike Amoeba which can engulf from anywhere.",
+      "highlights": [
+        {
+          "type": "tip",
+          "label": "Exam Tip",
+          "text": "Amoeba = pseudopodia + food vacuole (no fixed shape). Paramoecium = cilia + fixed oral groove (definite shape). These contrasts are frequently tested."
+        }
+      ],
+      "diagram": null,
+      "quiz": [
+        {
+          "id": "q5_1",
+          "question": "The temporary finger-like extensions used by Amoeba to capture food are called:",
+          "options": ["Cilia", "Flagella", "Pseudopodia", "Villi"],
+          "correct": 2,
+          "difficulty": 1,
+          "explanation": "Pseudopodia are temporary extensions of the cell membrane and cytoplasm that Amoeba uses to engulf food particles (a process called phagocytosis)."
+        },
+        {
+          "id": "q5_2",
+          "question": "In Paramoecium, food is moved toward the intake spot by:",
+          "options": ["Pseudopodia", "Cilia", "Flagella", "Enzymes"],
+          "correct": 1,
+          "difficulty": 2,
+          "explanation": "Paramoecium uses cilia — hair-like projections covering its entire surface — to sweep food toward a specialised oral groove for ingestion."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "landmark": 2,
+      "title": "The Human Alimentary Canal",
+      "subtitle": "The journey of food from mouth to anus",
+      "difficulty": 2,
+      "estimatedMinutes": 9,
+      "tags": ["nutrition", "digestion", "human", "exam-important"],
+      "keywords": ["alimentary canal", "saliva", "amylase", "stomach", "HCl", "pepsin", "bile", "small intestine", "villi", "pancreas", "peristalsis"],
+      "content": "The **alimentary canal** is a long muscular tube running from mouth to anus, with specialised regions for each stage of digestion.\n\n**Mouth**: Teeth physically crush food. Salivary glands produce **saliva** containing salivary amylase, which begins breaking starch into simple sugars. The tongue shapes food into a bolus.\n\n**Oesophagus**: A muscular tube. **Peristalsis** — rhythmic wave-like contractions — pushes food downward into the stomach.\n\n**Stomach**: Secretes gastric juice containing (1) **HCl** — creates acidic pH ~2, activates pepsinogen, kills bacteria; (2) **Pepsin** — enzyme that digests proteins; (3) **Mucus** — protects stomach wall from HCl.\n\n**Small Intestine**: This is where complete digestion occurs. It receives bile (from liver), pancreatic juice (from pancreas), and intestinal juice. **Bile** emulsifies fats and neutralises acid from stomach. **Villi** — tiny finger-like projections lining the small intestine — massively increase surface area for absorption.\n\n**Large Intestine**: Mainly absorbs water from undigested matter. Remaining waste forms faeces, excreted through the anus.",
+      "highlights": [
+        {
+          "type": "formula",
+          "label": "Digestion Summary",
+          "text": "Mouth → Starch → Simple Sugar (salivary amylase)\nStomach → Protein → Peptides (pepsin + HCl)\nSmall Intestine → ALL nutrients fully digested\nLarge Intestine → Water absorbed → Faeces formed"
+        },
+        {
+          "type": "important",
+          "label": "Key Facts",
+          "text": "Complete digestion of ALL three food types (carbohydrates, proteins, fats) happens in the SMALL INTESTINE. Herbivores need longer small intestines than carnivores because cellulose is harder to digest."
+        },
+        {
+          "type": "tip",
+          "label": "Exam Tip",
+          "text": "Bile does NOT contain enzymes — it's a digestive juice but NOT a digestive enzyme. Bile only emulsifies (breaks into droplets) fats for lipase to act on."
+        }
+      ],
+      "diagram": null,
+      "quiz": [
+        {
+          "id": "q6_1",
+          "question": "The enzyme present in saliva that acts on starch is:",
+          "options": ["Pepsin", "Trypsin", "Salivary Amylase", "Lipase"],
+          "correct": 2,
+          "difficulty": 1,
+          "explanation": "Salivary amylase (also called ptyalin) breaks down starch into simple sugars like maltose. This is the first chemical digestion step."
+        },
+        {
+          "id": "q6_2",
+          "question": "What is the role of bile juice in digestion?",
+          "options": ["Digest proteins directly", "Emulsify fats into smaller droplets", "Break down starch", "Absorb water"],
+          "correct": 1,
+          "difficulty": 1,
+          "explanation": "Bile emulsifies fats — it breaks large fat globules into much smaller droplets, increasing the surface area for lipase enzymes to work on. Bile also neutralises acidic food from the stomach."
+        },
+        {
+          "id": "q6_3",
+          "question": "The site of COMPLETE digestion of carbohydrates, proteins and fats is:",
+          "options": ["Stomach", "Mouth", "Small intestine", "Large intestine"],
+          "correct": 2,
+          "difficulty": 1,
+          "explanation": "The small intestine receives secretions from the liver (bile), pancreas (pancreatic juice), and its own walls (intestinal juice) — together completing the digestion of all three food types."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "landmark": 2,
+      "title": "Absorption and Assimilation",
+      "subtitle": "How digested food enters the bloodstream",
+      "difficulty": 2,
+      "estimatedMinutes": 5,
+      "tags": ["nutrition", "absorption", "villi"],
+      "keywords": ["villi", "microvilli", "absorption", "lacteal", "lymph", "assimilation", "large intestine"],
+      "content": "After digestion, the small, soluble molecules need to cross from the intestine into the bloodstream. This happens through millions of tiny projections called **villi**.\n\nEach villus is lined with even smaller projections called **microvilli**, creating an enormous total surface area. Each villus contains:\n- A network of blood capillaries (absorb glucose and amino acids)\n- A **lacteal** — a lymph vessel (absorbs fatty acids and glycerol)\n\n**Assimilation** is what happens after absorption — the body actually uses these nutrients for energy production, growth, and repair. Glucose is used immediately for respiration or stored as glycogen. Amino acids build proteins. Fatty acids are used for cell membrane building and stored fat.\n\nThe large intestine absorbs most of the remaining water, so faeces are solid by the time they reach the rectum.",
+      "highlights": [
+        {
+          "type": "important",
+          "label": "Surface Area",
+          "text": "Villi + microvilli increase the absorptive surface area of the small intestine to approximately 200 m² — the size of a tennis court — in a structure only ~6 metres long."
+        }
+      ],
+      "diagram": null,
+      "quiz": [
+        {
+          "id": "q7_1",
+          "question": "Fatty acids and glycerol after absorption enter which structure in the villi?",
+          "options": ["Blood capillaries", "Lacteal (lymph vessel)", "Xylem", "Vein"],
+          "correct": 1,
+          "difficulty": 2,
+          "explanation": "Glucose and amino acids enter blood capillaries directly. But fatty acids and glycerol enter the lacteal — a lymph vessel — because fats are reassembled into larger molecules (chylomicrons) that are too large for capillaries."
+        },
+        {
+          "id": "q7_2",
+          "question": "The process by which absorbed nutrients are used by body cells is called:",
+          "options": ["Digestion", "Absorption", "Assimilation", "Excretion"],
+          "correct": 2,
+          "difficulty": 1,
+          "explanation": "Assimilation is the final stage — body cells actually incorporate and use the absorbed nutrients for energy, growth, and repair."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "landmark": 2,
+      "title": "Nutrition in Plants — Special Cases",
+      "subtitle": "Parasitic, insectivorous, and symbiotic plant nutrition",
+      "difficulty": 3,
+      "estimatedMinutes": 5,
+      "tags": ["nutrition", "plants", "parasitic", "special"],
+      "keywords": ["cuscuta", "insectivorous plants", "venus flytrap", "pitcher plant", "rhizobium", "symbiosis", "nitrogen fixation"],
+      "content": "While most plants use photosynthesis, some have evolved alternative or supplementary nutrition strategies.\n\n**Parasitic Plants**: *Cuscuta* (dodder) is a flowering plant with no chlorophyll. It wraps around a host plant and sends haustoria (special feeding roots) into the host's tissues to absorb nutrients directly.\n\n**Insectivorous Plants**: Plants like *Venus Flytrap* and *Pitcher Plant* grow in nitrogen-poor soils. They trap insects and secrete digestive enzymes to obtain nitrogen from them — combining autotrophic (photosynthesis) with heterotrophic (digesting insects) nutrition.\n\n**Symbiotic Nitrogen Fixation**: *Rhizobium* bacteria live in root nodules of leguminous plants (beans, peas). The bacteria fix atmospheric nitrogen into ammonia — which the plant uses. In return, the plant provides glucose and shelter to the bacteria. This is a classic example of mutualism.",
+      "highlights": [
+        {
+          "type": "example",
+          "label": "Examples to Remember",
+          "text": "Cuscuta = parasitic (no chlorophyll, uses host). Venus Flytrap = insectivorous (low-nitrogen soil). Rhizobium = symbiotic nitrogen fixer in legume roots."
+        },
+        {
+          "type": "tip",
+          "label": "Higher Order Question",
+          "text": "Insectivorous plants ARE autotrophs (they photosynthesise) but supplement nitrogen through insect digestion. They're not heterotrophs."
+        }
+      ],
+      "diagram": null,
+      "quiz": [
+        {
+          "id": "q8_1",
+          "question": "Cuscuta (dodder plant) is an example of:",
+          "options": ["Autotrophic nutrition", "Insectivorous nutrition", "Parasitic nutrition", "Saprotrophic nutrition"],
+          "correct": 2,
+          "difficulty": 2,
+          "explanation": "Cuscuta has no chlorophyll so cannot photosynthesise. It attaches to a host plant and absorbs nutrients through haustoria — making it a classic plant parasite."
+        },
+        {
+          "id": "q8_2",
+          "question": "Rhizobium bacteria in legume root nodules perform which function?",
+          "options": ["Photosynthesis", "Nitrogen fixation", "Fat digestion", "Water absorption"],
+          "correct": 1,
+          "difficulty": 2,
+          "explanation": "Rhizobium converts atmospheric nitrogen (N₂) into ammonia/nitrates that plants can use. This nitrogen fixation is essential since plants cannot directly use N₂ gas."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "landmark": 3,
+      "title": "Introduction to Respiration",
+      "subtitle": "How cells extract energy from food molecules",
+      "difficulty": 1,
+      "estimatedMinutes": 5,
+      "tags": ["respiration", "ATP", "energy", "glycolysis"],
+      "keywords": ["respiration", "ATP", "glycolysis", "pyruvate", "cytoplasm", "mitochondria", "energy currency"],
+      "content": "Respiration is the process of **breaking down food to release energy** in a form the cell can directly use — called **ATP** (Adenosine Triphosphate).\n\nThe first step — **glycolysis** — happens in the **cytoplasm** and occurs in ALL organisms, with or without oxygen:\n\nGlucose (6C) → 2 Pyruvate (3C) + Small amount of ATP\n\nWhat happens to pyruvate next depends on whether oxygen is available. This splits respiration into two major pathways — aerobic (with oxygen) and anaerobic (without oxygen).\n\nATP is called the **energy currency** of the cell because it stores energy in a universal, transferable form. Every cellular activity — muscle contraction, protein synthesis, nerve impulses, active transport — runs on ATP.",
+      "highlights": [
+        {
+          "type": "formula",
+          "label": "Overall Aerobic Respiration",
+          "text": "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + Energy (36-38 ATP)"
+        },
+        {
+          "type": "important",
+          "label": "Key Locations",
+          "text": "Glycolysis (glucose → pyruvate) = CYTOPLASM\nAerobic breakdown of pyruvate = MITOCHONDRIA\nAnaerobic breakdown = CYTOPLASM (no mitochondria needed)"
+        }
+      ],
+      "diagram": null,
+      "quiz": [
+        {
+          "id": "q9_1",
+          "question": "The first step of respiration (glycolysis) takes place in the:",
+          "options": ["Mitochondria", "Nucleus", "Cytoplasm", "Chloroplast"],
+          "correct": 2,
+          "difficulty": 1,
+          "explanation": "Glycolysis — the breakdown of glucose to pyruvate — occurs in the cytoplasm of ALL cells. It doesn't require oxygen and is the universal first step of respiration."
+        },
+        {
+          "id": "q9_2",
+          "question": "ATP is called the energy currency of the cell because:",
+          "options": ["It contains carbon", "It stores energy in a universally usable form", "It comes from food directly", "It produces oxygen"],
+          "correct": 1,
+          "difficulty": 2,
+          "explanation": "ATP stores chemical energy in its phosphate bonds. When cells need energy, ATP is hydrolysed to ADP, releasing ~30.5 kJ/mol. This universal mechanism works for all cellular activities."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "landmark": 3,
+      "title": "Aerobic vs Anaerobic Respiration",
+      "subtitle": "Comparing energy release with and without oxygen",
+      "difficulty": 2,
+      "estimatedMinutes": 7,
+      "tags": ["respiration", "aerobic", "anaerobic", "exam-important"],
+      "keywords": ["aerobic", "anaerobic", "ethanol", "lactic acid", "fermentation", "yeast", "muscle cramps", "oxygen debt"],
+      "content": "After glycolysis produces pyruvate, the cell faces a fork in the road depending on oxygen availability.\n\n**Aerobic Respiration** (with oxygen): Pyruvate enters the mitochondria and is completely broken down into CO₂ and water, releasing a large amount of energy (~36-38 ATP per glucose).\n\n**Anaerobic Respiration in Yeast**: Without oxygen, yeast converts pyruvate into **ethanol + CO₂ + small energy**. This is **fermentation** — used in brewing (alcohol production) and baking (CO₂ makes bread rise).\n\n**Anaerobic Respiration in Muscles**: Without enough oxygen, muscle cells convert pyruvate into **lactic acid + small energy**. This happens during sudden intense exercise when oxygen delivery cannot keep up with demand. Lactic acid build-up causes the burning sensation — **muscle cramps**.\n\nKey contrast: Aerobic respiration yields ~19× more ATP than anaerobic from the same glucose molecule.",
+      "highlights": [
+        {
+          "type": "formula",
+          "label": "Anaerobic Pathways",
+          "text": "YEAST: Pyruvate → Ethanol + CO₂ + 2 ATP\nMUSCLES: Pyruvate → Lactic Acid + 2 ATP\nAEROBIC: Pyruvate → CO₂ + H₂O + 36-38 ATP"
+        },
+        {
+          "type": "important",
+          "label": "Muscle Cramps",
+          "text": "During sudden intense exercise, O₂ supply to muscles is insufficient. Pyruvate → Lactic acid. Build-up of lactic acid causes muscle cramps. This is relieved by rest, which allows aerobic breakdown of lactic acid to resume."
+        },
+        {
+          "type": "tip",
+          "label": "Exam Tip",
+          "text": "Fermentation by yeast and lactic acid fermentation in muscles are both asked frequently. Know WHICH pathway each uses and WHAT is produced."
+        }
+      ],
+      "diagram": null,
+      "quiz": [
+        {
+          "id": "q10_1",
+          "question": "Which pathway does yeast use for respiration in the ABSENCE of oxygen?",
+          "options": ["Aerobic — producing CO₂ and H₂O", "Anaerobic — producing ethanol and CO₂", "Anaerobic — producing lactic acid", "Aerobic — producing ethanol only"],
+          "correct": 1,
+          "difficulty": 1,
+          "explanation": "In the absence of oxygen, yeast carries out anaerobic respiration (fermentation) producing ethanol and carbon dioxide — the basis of brewing and baking industries."
+        },
+        {
+          "id": "q10_2",
+          "question": "Muscle cramps during sudden intense exercise are caused by:",
+          "options": ["Excess oxygen in muscles", "Build-up of lactic acid", "Build-up of ethanol", "Shortage of glucose"],
+          "correct": 1,
+          "difficulty": 1,
+          "explanation": "When oxygen supply cannot meet demand during intense exercise, pyruvate in muscles converts to lactic acid anaerobically. This lactic acid build-up causes the characteristic burning cramp sensation."
+        },
+        {
+          "id": "q10_3",
+          "question": "Compared to aerobic respiration, anaerobic respiration produces:",
+          "options": ["More energy", "The same energy", "Much less energy", "No energy"],
+          "correct": 2,
+          "difficulty": 2,
+          "explanation": "Aerobic respiration produces ~36-38 ATP per glucose molecule. Anaerobic respiration only produces 2 ATP — about 19 times less energy from the same glucose."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "landmark": 3,
+      "title": "Human Respiratory System",
+      "subtitle": "Lungs, alveoli, and the mechanics of breathing",
+      "difficulty": 2,
+      "estimatedMinutes": 7,
+      "tags": ["respiration", "lungs", "alveoli", "human", "breathing"],
+      "keywords": ["alveoli", "lungs", "trachea", "bronchi", "bronchioles", "haemoglobin", "diaphragm", "breathing", "gas exchange"],
+      "content": "In humans, breathing brings oxygen into the body and removes CO₂. The path of air:\n\n**Nostrils → Nasal Passage → Pharynx → Larynx → Trachea → Bronchi → Bronchioles → Alveoli**\n\nCartilage rings in the trachea keep the airway open. The trachea branches into two bronchi, each leading into a lung, then further into bronchioles.\n\n**Alveoli** — balloon-like structures at the end of bronchioles — are the actual gas exchange sites. Features that make them efficient:\n- Extremely thin walls (one cell thick)\n- Vast number (~700 million in humans)\n- Rich blood capillary network\n- Moist inner surface for gas dissolution\n- Total surface area ~80 m²\n\n**Gas exchange**: O₂ diffuses from alveoli into blood; CO₂ diffuses from blood into alveoli for exhalation.\n\n**Haemoglobin** — respiratory pigment in red blood cells with very high affinity for O₂. CO₂ is mainly transported dissolved in plasma as carbonic acid.",
+      "highlights": [
+        {
+          "type": "important",
+          "label": "Alveoli Design",
+          "text": "Alveoli are perfectly engineered for gas exchange: thin walls for short diffusion distance, moist surface for gas to dissolve, massive surface area (~80 m²), and dense capillary network for continuous blood flow."
+        },
+        {
+          "type": "formula",
+          "label": "Transport of Gases",
+          "text": "O₂ Transport: Haemoglobin (RBCs) → Oxyhaemoglobin → Tissues\nCO₂ Transport: ~70% as bicarbonate in plasma, ~23% bound to haemoglobin"
+        }
+      ],
+      "diagram": null,
+      "quiz": [
+        {
+          "id": "q11_1",
+          "question": "What structure in the lungs is the actual site of gas exchange?",
+          "options": ["Bronchi", "Bronchioles", "Alveoli", "Trachea"],
+          "correct": 2,
+          "difficulty": 1,
+          "explanation": "Alveoli are the tiny balloon-like structures at the end of bronchioles where actual gas exchange occurs. O₂ diffuses from alveolar air into blood capillaries, and CO₂ diffuses the other way."
+        },
+        {
+          "id": "q11_2",
+          "question": "Haemoglobin is primarily responsible for transporting:",
+          "options": ["CO₂ in plasma", "Glucose in blood", "Oxygen in RBCs", "Urea to kidneys"],
+          "correct": 2,
+          "difficulty": 1,
+          "explanation": "Haemoglobin in red blood corpuscles has a high affinity for oxygen, forming oxyhaemoglobin in the lungs and releasing O₂ at body tissues."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "landmark": 3,
+      "title": "Respiration in Other Organisms",
+      "subtitle": "Gills, skin, tracheae — diverse respiratory strategies",
+      "difficulty": 2,
+      "estimatedMinutes": 5,
+      "tags": ["respiration", "fish", "insects", "plants", "comparative"],
+      "keywords": ["gills", "fish", "operculum", "insects", "tracheae", "spiracles", "earthworm", "skin", "plants", "stomata"],
+      "content": "Not all organisms breathe through lungs. Evolution has produced diverse solutions to the oxygen problem.\n\n**Fish**: Take in water through the mouth → force it over **gills** → dissolved O₂ absorbed into blood → CO₂ expelled → water exits through gill slits (covered by the **operculum**). Fish breathe faster than land animals because water contains far less dissolved O₂ than air.\n\n**Insects**: Have no lungs. Instead, a network of tubes called **tracheae** branch throughout the body, delivering O₂ directly to cells. Air enters through tiny openings called **spiracles** on the body surface.\n\n**Earthworms**: Breathe through their **moist skin**. O₂ and CO₂ simply diffuse through the skin surface into and out of blood. Must stay moist — if they dry out, they cannot breathe and die.\n\n**Plants**: Exchange gases through **stomata** (leaves) and lenticels (stems). Large intercellular air spaces ensure all cells have access to air.",
+      "highlights": [
+        {
+          "type": "important",
+          "label": "Why Fish Breathe Faster",
+          "text": "Dissolved O₂ in water is much less than in air. Fish must pump much more water over gills per minute compared to the volume of air land animals breathe. Hence higher breathing rate."
+        },
+        {
+          "type": "tip",
+          "label": "Common Features",
+          "text": "All respiratory surfaces share: (1) large surface area, (2) thin walls, (3) moist surface, (4) rich blood supply or direct air contact, (5) ventilation mechanism."
+        }
+      ],
+      "diagram": null,
+      "quiz": [
+        {
+          "id": "q12_1",
+          "question": "Insects breathe through a network of tubes called:",
+          "options": ["Gills", "Lungs", "Tracheae", "Stomata"],
+          "correct": 2,
+          "difficulty": 1,
+          "explanation": "Insects use a tracheal system — a network of air tubes (tracheae) that deliver oxygen directly to cells through tiny openings called spiracles. They don't use blood for oxygen transport."
+        },
+        {
+          "id": "q12_2",
+          "question": "Earthworms breathe through their:",
+          "options": ["Lungs", "Gills", "Tracheae", "Moist skin"],
+          "correct": 3,
+          "difficulty": 1,
+          "explanation": "Earthworms lack any specialised respiratory organ. Gas exchange occurs through their thin, moist skin by simple diffusion. This is why earthworms die if they dry out."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "landmark": 4,
+      "title": "Blood — Composition and Function",
+      "subtitle": "The fluid connective tissue that sustains all body cells",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "tags": ["transportation", "blood", "plasma", "RBC", "WBC"],
+      "keywords": ["blood", "plasma", "RBC", "WBC", "platelets", "haemoglobin", "lymph", "tissue fluid"],
+      "content": "Blood is a **fluid connective tissue** that transports oxygen, food molecules, CO₂, waste, hormones, and salts to and from every cell.\n\n**Plasma** (55% of blood): Yellowish liquid carrying dissolved substances — glucose, amino acids, CO₂, urea, hormones, and salts.\n\n**Red Blood Corpuscles (RBCs)**: Disc-shaped, contain haemoglobin for O₂ transport. Have no nucleus in mature form (in mammals).\n\n**White Blood Corpuscles (WBCs)**: Immune defence — they engulf pathogens (phagocytosis) or produce antibodies.\n\n**Platelets**: Small cell fragments that clump at wound sites and initiate blood clotting.\n\n**Lymph (Tissue Fluid)**: When plasma escapes from capillaries into intercellular spaces, it becomes tissue fluid (lymph). It is colourless, contains less protein than plasma, and carries digested fat from the intestine. It eventually drains back into the bloodstream via lymphatic vessels.",
+      "highlights": [
+        {
+          "type": "formula",
+          "label": "Blood Components",
+          "text": "Blood = Plasma (55%) + Formed Elements (45%)\nFormed Elements = RBCs + WBCs + Platelets"
+        },
+        {
+          "type": "tip",
+          "label": "Lymph vs Blood",
+          "text": "Lymph is similar to plasma but (1) colourless, (2) less protein, (3) carries fat from intestine, (4) moves in one direction (toward heart), (5) no RBCs."
+        }
+      ],
+      "diagram": null,
+      "quiz": [
+        {
+          "id": "q13_1",
+          "question": "Which component of blood helps in clotting at wound sites?",
+          "options": ["RBCs", "WBCs", "Platelets", "Plasma"],
+          "correct": 2,
+          "difficulty": 1,
+          "explanation": "Platelets (thrombocytes) are small cell fragments that congregate at injury sites, releasing clotting factors that form a fibrin mesh — the basis of blood clots."
+        },
+        {
+          "id": "q13_2",
+          "question": "Lymph differs from blood plasma because it:",
+          "options": ["Contains more protein", "Is red and contains RBCs", "Is colourless with less protein", "Contains more glucose"],
+          "correct": 2,
+          "difficulty": 2,
+          "explanation": "Lymph (tissue fluid) forms when plasma leaks through capillary walls. It's similar to plasma but colourless (no RBCs) and contains less protein (large proteins cannot pass through capillary walls)."
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "landmark": 4,
+      "title": "The Human Heart",
+      "subtitle": "Structure, chambers, and the double circulation",
+      "difficulty": 2,
+      "estimatedMinutes": 9,
+      "tags": ["transportation", "heart", "circulation", "exam-important"],
+      "keywords": ["heart", "atrium", "ventricle", "aorta", "pulmonary", "double circulation", "valves", "systole", "diastole", "blood pressure"],
+      "content": "The heart is a muscular organ — roughly the size of your fist — that pumps blood continuously throughout life. It has **4 chambers** to keep oxygenated and deoxygenated blood completely separate.\n\n**Right Atrium**: Receives deoxygenated blood from the body via the vena cava.\n**Right Ventricle**: Pumps deoxygenated blood to the lungs via the pulmonary artery.\n**Left Atrium**: Receives oxygenated blood returning from lungs via pulmonary veins.\n**Left Ventricle**: Pumps oxygenated blood to the ENTIRE body via the aorta. Has the THICKEST walls (needs highest pressure).\n\n**Double Circulation**: Blood passes through the heart TWICE per complete cycle:\n1. **Pulmonary circulation**: Heart → Lungs → Heart (deoxygenated → oxygenated)\n2. **Systemic circulation**: Heart → Body → Heart (oxygenated → deoxygenated)\n\n**Valves** ensure blood flows in one direction only — no backflow allowed.\n\nNormal blood pressure = **120/80 mm Hg** (systolic/diastolic).",
+      "highlights": [
+        {
+          "type": "formula",
+          "label": "Double Circulation Flow",
+          "text": "PULMONARY: Right Ventricle → Lungs → Left Atrium\nSYSTEMIC: Left Ventricle → Body → Right Atrium\n(Fish have single circulation — 2 chambers only)"
+        },
+        {
+          "type": "important",
+          "label": "Why Double Circulation?",
+          "text": "Separation ensures oxygenated and deoxygenated blood NEVER mix. Left ventricle's thick walls maintain high systemic pressure for efficient O₂ delivery. This supports warm-bloodedness in mammals and birds."
+        },
+        {
+          "type": "tip",
+          "label": "Exam Tip",
+          "text": "Arteries carry blood AWAY from heart. Veins carry blood TOWARD heart. EXCEPTION: Pulmonary artery carries deoxygenated blood, pulmonary veins carry oxygenated blood — the opposite of usual!"
+        }
+      ],
+      "diagram": null,
+      "quiz": [
+        {
+          "id": "q14_1",
+          "question": "Which chamber of the heart pumps oxygenated blood to the entire body?",
+          "options": ["Right atrium", "Right ventricle", "Left atrium", "Left ventricle"],
+          "correct": 3,
+          "difficulty": 1,
+          "explanation": "The left ventricle has the thickest muscular walls and pumps oxygenated blood through the aorta to the entire body at high pressure."
+        },
+        {
+          "id": "q14_2",
+          "question": "Double circulation means blood passes through the heart:",
+          "options": ["Once per cycle", "Twice per cycle", "Three times per cycle", "Continuously without returning"],
+          "correct": 1,
+          "difficulty": 1,
+          "explanation": "In humans (and all mammals), blood passes through the heart TWICE per complete circuit — once through the pulmonary circuit (lungs) and once through the systemic circuit (body)."
+        },
+        {
+          "id": "q14_3",
+          "question": "The pulmonary artery is unusual because it:",
+          "options": ["Carries blood to the lungs from the left ventricle", "Carries deoxygenated blood (unlike most arteries)", "Is the largest artery in the body", "Carries blood to the heart"],
+          "correct": 1,
+          "difficulty": 3,
+          "explanation": "The pulmonary artery carries deoxygenated blood from the RIGHT ventricle to the lungs — the opposite of what most arteries do. Similarly, pulmonary veins carry oxygenated blood from lungs to the heart."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "landmark": 4,
+      "title": "Blood Vessels and Blood Pressure",
+      "subtitle": "Arteries, veins, capillaries — structure and function",
+      "difficulty": 2,
+      "estimatedMinutes": 5,
+      "tags": ["transportation", "blood vessels", "arteries", "veins", "capillaries"],
+      "keywords": ["arteries", "veins", "capillaries", "blood pressure", "hypertension", "valves", "elastic walls"],
+      "content": "Three types of blood vessels form the circulatory network:\n\n**Arteries**: Carry blood AWAY from the heart. Have thick, elastic, muscular walls to withstand high pressure from each heartbeat. No valves (pressure is high enough to prevent backflow).\n\n**Veins**: Carry blood TOWARD the heart. Thin walls (blood is at lower pressure). Have **valves** — flap-like structures that prevent backflow since pressure is too low to prevent it naturally.\n\n**Capillaries**: Microscopic vessels with walls only **one cell thick**. These are the actual sites of exchange — O₂, glucose, and nutrients diffuse out to cells; CO₂ and waste diffuse in.\n\n**Blood Pressure**: The force exerted by blood against artery walls.\n- Normal: **120/80 mm Hg** (120 = systolic during contraction; 80 = diastolic during relaxation)\n- **Hypertension** (high BP): Due to narrowing of arterioles. Increases risk of artery rupture or heart attack.",
+      "highlights": [
+        {
+          "type": "formula",
+          "label": "Blood Vessel Comparison",
+          "text": "ARTERIES: Thick walls, elastic, no valves, high pressure, away from heart\nVEINS: Thin walls, have valves, low pressure, toward heart\nCAPILLARIES: 1-cell thick, exchange sites, connect arteries to veins"
+        },
+        {
+          "type": "tip",
+          "label": "Memory Aid",
+          "text": "Arteries = Away from heart (both start with A). Veins = toward heart (V points inward). Capillaries = where exchange happens (Cap = capacity for exchange)."
+        }
+      ],
+      "diagram": null,
+      "quiz": [
+        {
+          "id": "q15_1",
+          "question": "Which blood vessels are the site of material exchange between blood and body tissues?",
+          "options": ["Arteries", "Veins", "Capillaries", "Lymph vessels"],
+          "correct": 2,
+          "difficulty": 1,
+          "explanation": "Capillaries have walls only one cell thick, allowing oxygen, nutrients, CO₂, and wastes to diffuse between blood and body cells."
+        },
+        {
+          "id": "q15_2",
+          "question": "Normal blood pressure in a healthy adult is:",
+          "options": ["80/120 mm Hg", "120/80 mm Hg", "140/90 mm Hg", "100/60 mm Hg"],
+          "correct": 1,
+          "difficulty": 1,
+          "explanation": "Normal blood pressure is 120 mm Hg systolic (during heart contraction) over 80 mm Hg diastolic (during heart relaxation). Written as 120/80 mm Hg."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "landmark": 4,
+      "title": "Transport in Plants",
+      "subtitle": "Xylem, phloem, and transpiration",
+      "difficulty": 2,
+      "estimatedMinutes": 8,
+      "tags": ["transportation", "plants", "xylem", "phloem", "transpiration", "exam-important"],
+      "keywords": ["xylem", "phloem", "transpiration", "translocation", "root pressure", "water potential", "osmosis", "sucrose", "source", "sink"],
+      "content": "Plants transport two things: water/minerals (through xylem) and food/sugars (through phloem).\n\n**Xylem Transport (Water and Minerals)**:\n1. Roots actively absorb mineral ions → creates low water potential\n2. Water enters root cells by osmosis → builds **root pressure**\n3. **Transpiration pull**: Water evaporating from leaves through stomata creates tension that pulls the water column upward\n4. Water moves as a continuous column from roots → stem → leaves\n\nThis is driven entirely by **physical forces** — no metabolic energy needed.\n\n**Phloem Transport (Translocation)**:\n1. Leaves produce sucrose via photosynthesis (the 'source')\n2. Sucrose is actively loaded into phloem using ATP\n3. This creates high osmotic pressure → water enters → pressure increases\n4. Sucrose flows to 'sinks' (growing regions, roots, fruits) via pressure flow\n\nPhloem transport requires **metabolic energy (ATP)** and can move material in both directions.\n\n**Transpiration** also creates a cooling effect and helps maintain turgidity (rigidity) of plant cells.",
+      "highlights": [
+        {
+          "type": "formula",
+          "label": "Key Comparison",
+          "text": "XYLEM: Water + minerals, UPWARD only, PHYSICAL forces (transpiration pull + root pressure)\nPHLOEM: Food (sucrose), BOTH directions, METABOLIC energy (ATP)"
+        },
+        {
+          "type": "important",
+          "label": "Why Phloem Needs ATP",
+          "text": "Loading sucrose into phloem against concentration gradient requires active transport — hence ATP. Xylem needs no energy because it uses the physical phenomenon of transpiration pull and cohesion-tension."
+        },
+        {
+          "type": "tip",
+          "label": "Exam Tip",
+          "text": "A ring of bark removed from a tree trunk (girdling) kills the tree SLOWLY — phloem (just inside bark) is removed, stopping food transport. Xylem (deeper wood) remains but roots eventually starve."
+        }
+      ],
+      "diagram": null,
+      "quiz": [
+        {
+          "id": "q16_1",
+          "question": "Which tissue transports water and minerals in plants?",
+          "options": ["Phloem", "Xylem", "Cambium", "Epidermis"],
+          "correct": 1,
+          "difficulty": 1,
+          "explanation": "Xylem transports water and minerals absorbed from soil upward through the plant. It consists of dead hollow tubular cells (vessel elements and tracheids)."
+        },
+        {
+          "id": "q16_2",
+          "question": "The loss of water vapour from aerial parts of a plant is called:",
+          "options": ["Transpiration", "Translocation", "Osmosis", "Guttation"],
+          "correct": 0,
+          "difficulty": 1,
+          "explanation": "Transpiration is the evaporation of water from leaves (mainly through stomata). It creates a suction force (transpiration pull) that drives water movement up through xylem."
+        },
+        {
+          "id": "q16_3",
+          "question": "Transport of food through phloem requires metabolic energy because:",
+          "options": ["Food is very heavy", "Sucrose must be loaded against concentration gradient", "Phloem cells are dead", "Roots are too far from leaves"],
+          "correct": 1,
+          "difficulty": 2,
+          "explanation": "Loading sucrose into phloem cells requires active transport against the concentration gradient, which demands ATP energy."
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "landmark": 5,
+      "title": "Introduction to Excretion",
+      "subtitle": "Why organisms must remove metabolic waste",
+      "difficulty": 1,
+      "estimatedMinutes": 4,
+      "tags": ["excretion", "waste", "urea", "basics"],
+      "keywords": ["excretion", "urea", "uric acid", "nitrogenous waste", "metabolic waste", "CO2"],
+      "content": "During metabolic activities, organisms produce waste by-products that become **toxic if they accumulate**. Excretion is the removal of these harmful metabolic waste products.\n\nThe main types of metabolic waste:\n- **CO₂**: From respiration. Removed through respiratory surfaces.\n- **Water**: Excess water from metabolic reactions.\n- **Nitrogenous waste**: From protein metabolism. In humans this is **urea** (produced in liver from amino acid breakdown).\n\nDifferent organisms excrete differently:\n- **Unicellular organisms**: Simple diffusion from body surface\n- **Insects/Birds/Reptiles**: Uric acid (less toxic, insoluble — conserves water)\n- **Mammals**: Urea (more soluble — requires water to excrete)\n\n**Important distinction**: Excretion ≠ Egestion. Excretion removes **metabolic waste produced inside cells**. Egestion (defecation) removes **undigested food** that was never actually absorbed into body.",
+      "highlights": [
+        {
+          "type": "important",
+          "label": "Excretion vs Egestion",
+          "text": "Excretion = removal of METABOLIC waste (urea, CO₂) produced by body processes.\nEgestion = removal of UNDIGESTED food that passed through gut without being absorbed.\nThese are completely different processes!"
+        }
+      ],
+      "diagram": null,
+      "quiz": [
+        {
+          "id": "q17_1",
+          "question": "The main nitrogenous waste product in humans is:",
+          "options": ["Uric acid", "Ammonia", "Urea", "Creatine"],
+          "correct": 2,
+          "difficulty": 1,
+          "explanation": "Urea is the primary nitrogenous waste in humans, produced in the liver from the breakdown of excess amino acids (deamination)."
+        },
+        {
+          "id": "q17_2",
+          "question": "Egestion is different from excretion because it involves:",
+          "options": ["Removal of metabolic waste from cells", "Removal of undigested food from the gut", "Filtration of blood by kidneys", "Removal of CO₂ from lungs"],
+          "correct": 1,
+          "difficulty": 2,
+          "explanation": "Egestion is the removal of undigested food (faeces) from the alimentary canal. This material was never absorbed into the body — it's not metabolic waste produced by cells."
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "landmark": 5,
+      "title": "The Human Excretory System",
+      "subtitle": "Kidneys, nephrons, and urine formation",
+      "difficulty": 2,
+      "estimatedMinutes": 9,
+      "tags": ["excretion", "kidney", "nephron", "urine", "exam-important"],
+      "keywords": ["kidney", "nephron", "glomerulus", "bowman's capsule", "tubule", "filtration", "reabsorption", "urine", "ureter", "urinary bladder", "dialysis"],
+      "content": "The human excretory system consists of: **2 kidneys, 2 ureters, 1 urinary bladder, 1 urethra**.\n\nThe kidney's functional unit is the **nephron** — millions per kidney. Each nephron has:\n1. **Glomerulus**: A knot of capillaries inside Bowman's capsule. Blood is filtered under high pressure. Small molecules (water, glucose, urea, salts, amino acids) filter into the Bowman's capsule. Large proteins and RBCs stay in blood.\n2. **Bowman's Capsule**: Cup-shaped structure that collects the filtrate.\n3. **Renal Tubule**: As filtrate flows through, useful substances (glucose, amino acids, most water, salts) are **selectively reabsorbed** back into surrounding capillaries. What remains becomes urine.\n4. **Collecting Duct**: Urine drains to the ureter → bladder → urethra.\n\n**Key numbers to remember**: ~180 L filtrate produced daily, but only **1-2 L** excreted as urine — ~99% is reabsorbed!\n\n**Artificial Kidney (Dialysis)**: Used when kidneys fail. Blood is circulated through tubes surrounded by a dialysing fluid. Waste products diffuse across the semipermeable membrane.",
+      "highlights": [
+        {
+          "type": "formula",
+          "label": "Urine Formation Steps",
+          "text": "Step 1 — FILTRATION: Blood → Glomerulus → Bowman's Capsule (under pressure)\nStep 2 — REABSORPTION: Tubule selectively reabsorbs glucose, amino acids, water, salts\nStep 3 — SECRETION: Remaining wastes → concentrated urine"
+        },
+        {
+          "type": "important",
+          "label": "Key Numbers",
+          "text": "180 L filtrate formed daily. Only 1-2 L excreted. The remaining ~178 L is reabsorbed! This massive reabsorption is why kidneys consume 25% of the heart's output despite being small organs."
+        },
+        {
+          "type": "tip",
+          "label": "Exam Tip",
+          "text": "The Bowman's capsule surrounds the glomerulus. A common trick question: the glomerulus is INSIDE the Bowman's capsule, not the other way around."
+        }
+      ],
+      "diagram": null,
+      "quiz": [
+        {
+          "id": "q18_1",
+          "question": "The basic filtration and functional unit of the kidney is called:",
+          "options": ["Alveolus", "Nephron", "Glomerulus", "Bowman's capsule"],
+          "correct": 1,
+          "difficulty": 1,
+          "explanation": "The nephron is the structural and functional unit of the kidney. Each kidney contains approximately 1 million nephrons. It includes the glomerulus, Bowman's capsule, and renal tubule."
+        },
+        {
+          "id": "q18_2",
+          "question": "What percentage of kidney filtrate is typically reabsorbed by the tubules?",
+          "options": ["About 50%", "About 75%", "About 90%", "About 99%"],
+          "correct": 3,
+          "difficulty": 2,
+          "explanation": "The kidneys filter 180 L/day but excrete only 1-2 L — meaning approximately 99% is reabsorbed. This massive selective reabsorption of glucose, amino acids, water, and salts is essential."
+        },
+        {
+          "id": "q18_3",
+          "question": "In haemodialysis, waste products pass from blood into dialysing fluid by:",
+          "options": ["Active transport", "Osmosis", "Diffusion", "Pressure filtration"],
+          "correct": 2,
+          "difficulty": 3,
+          "explanation": "In an artificial kidney machine, waste products pass from blood (high concentration) into dialysing fluid (low concentration) by simple diffusion across a semipermeable membrane."
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "landmark": 5,
+      "title": "Excretion in Plants",
+      "subtitle": "How plants handle and eliminate metabolic waste",
+      "difficulty": 2,
+      "estimatedMinutes": 5,
+      "tags": ["excretion", "plants", "transpiration", "vacuoles"],
+      "keywords": ["plants", "stomata", "transpiration", "vacuoles", "resins", "gums", "leaf fall", "dead cells"],
+      "content": "Plants produce waste too, but their excretory strategies are completely different from animals.\n\n**Gaseous wastes**: O₂ (from photosynthesis) and CO₂ (from respiration) are released through **stomata** and **lenticels** on stem surfaces. Note: during daylight, the O₂ from photosynthesis far exceeds the CO₂ from respiration, so the net exchange appears as O₂ release.\n\n**Excess water**: Released as vapour through transpiration via stomata.\n\n**Other metabolic wastes**: Plants use an elegant strategy — they store waste in **vacuoles** of dead cells, accumulate it as **resins and gums** in old xylem tissue, or concentrate waste in **leaves** which are then shed seasonally (leaf fall in autumn).\n\n**Root excretion**: Some organic wastes are excreted into the surrounding soil through roots.\n\nA key insight: plants have far less metabolic waste than animals because they don't move (no muscle activity), maintain stable temperature, and use their 'wastes' (like CO₂ and O₂) in other processes.",
+      "highlights": [
+        {
+          "type": "tip",
+          "label": "Plant Advantage",
+          "text": "Many plant tissues consist of dead cells (xylem vessel elements, cork cells). Plants can store wastes safely in these dead cells without causing harm — a strategy unavailable to animals."
+        },
+        {
+          "type": "example",
+          "label": "Examples",
+          "text": "Resin: Pine trees store resin in xylem channels. Rubber (latex): stored in special channels in rubber trees. Tannins: stored in bark (used by humans in tanning leather). Alkaloids: stored in vacuoles."
+        }
+      ],
+      "diagram": null,
+      "quiz": [
+        {
+          "id": "q19_1",
+          "question": "How do plants primarily store waste products other than gases?",
+          "options": ["Excrete through roots only", "Store in vacuoles, as resins/gums, or shed in leaves", "Dissolve them in water", "Convert them to glucose"],
+          "correct": 1,
+          "difficulty": 1,
+          "explanation": "Plants store waste in cellular vacuoles, as resins and gums in old xylem, or in leaves that are eventually shed. This strategy of long-term storage in dead cells is unique to plants."
+        },
+        {
+          "id": "q19_2",
+          "question": "O₂ produced during photosynthesis is technically a:",
+          "options": ["Food product used for energy", "Raw material that's stored", "Metabolic waste by-product", "Nutrient reabsorbed by roots"],
+          "correct": 2,
+          "difficulty": 2,
+          "explanation": "From the plant's perspective, O₂ is a by-product (waste) of photosynthesis. The plant has no metabolic use for the extra O₂ produced beyond its own respiration needs — the rest is excreted."
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "landmark": 5,
+      "title": "Kidney Disorders and Osmoregulation",
+      "subtitle": "Water balance, kidney disease, and dialysis",
+      "difficulty": 3,
+      "estimatedMinutes": 6,
+      "tags": ["excretion", "osmoregulation", "dialysis", "kidney disease"],
+      "keywords": ["osmoregulation", "dialysis", "kidney failure", "ADH", "antidiuretic hormone", "water balance", "renal failure", "transplant"],
+      "content": "Beyond waste removal, kidneys play a critical role in **osmoregulation** — maintaining the correct water and salt balance in the body.\n\n**Osmoregulation**: When body water is low (dehydration), the brain releases **ADH** (Antidiuretic Hormone). ADH makes kidney tubules more permeable to water, so more water is reabsorbed → concentrated, darker urine. When water is abundant, less ADH → more dilute urine. This is why urine colour reflects hydration status.\n\n**Kidney Failure**: Can be acute (sudden) or chronic (gradual). Causes include diabetes, hypertension, infections, and physical damage.\n\n**Dialysis (Artificial Kidney)**: Blood is diverted from the patient's body through a dialysis machine. Blood flows through semi-permeable tubes surrounded by dialysing fluid (similar to plasma in composition). Urea and excess salts diffuse out. Glucose and useful ions remain (the dialysing fluid already contains them).\n\n**Kidney Transplant**: A permanent solution. The patient receives a healthy kidney from a donor. Anti-rejection drugs must be taken lifelong to prevent the immune system from attacking the foreign organ.",
+      "highlights": [
+        {
+          "type": "formula",
+          "label": "Osmoregulation",
+          "text": "Dehydration → Brain detects → ADH released → Tubules more permeable → More water reabsorbed → Concentrated urine\nOverhydration → Less ADH → Less reabsorption → Dilute urine"
+        },
+        {
+          "type": "tip",
+          "label": "Exam Tip",
+          "text": "Dialysis works because the dialysing fluid has NO urea and normal concentrations of glucose and salts. Urea diffuses OUT (high→low). Glucose stays IN (same concentration on both sides). This selective diffusion is the core principle."
+        }
+      ],
+      "diagram": null,
+      "quiz": [
+        {
+          "id": "q20_1",
+          "question": "ADH (Antidiuretic Hormone) causes the kidneys to:",
+          "options": ["Produce more urine", "Reabsorb more water (less urine)", "Filter more blood", "Excrete more glucose"],
+          "correct": 1,
+          "difficulty": 2,
+          "explanation": "ADH makes the collecting ducts and tubules more permeable to water, increasing water reabsorption back into blood — producing smaller volumes of concentrated urine. Released when the body is dehydrated."
+        },
+        {
+          "id": "q20_2",
+          "question": "In dialysis, why doesn't glucose leave the blood into the dialysing fluid?",
+          "options": ["Glucose molecules are too large", "Glucose concentration is the same on both sides", "Glucose is actively pumped back", "The membrane blocks glucose"],
+          "correct": 1,
+          "difficulty": 3,
+          "explanation": "Dialysing fluid already contains glucose at normal blood concentration. Since there's no concentration gradient, glucose has no driving force to diffuse out. Urea, however, is absent from dialysing fluid, so it diffuses out rapidly."
+        }
+      ]
+    }
+  ],
+  "flashcards": [
+    { "front": "What are life processes?", "back": "Maintenance functions that prevent breakdown of living organisation: nutrition, respiration, transportation, and excretion." },
+    { "front": "Define autotrophic nutrition", "back": "Synthesising organic food from inorganic raw materials (CO₂ + H₂O) using an external energy source (sunlight) via photosynthesis." },
+    { "front": "Photosynthesis equation?", "back": "6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O (chlorophyll + sunlight)" },
+    { "front": "What is ATP?", "back": "Adenosine Triphosphate — energy currency of the cell. Stores energy from respiration, releases it (~30.5 kJ/mol) for all cellular activities." },
+    { "front": "Aerobic respiration equation?", "back": "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 36-38 ATP" },
+    { "front": "What causes muscle cramps?", "back": "Build-up of lactic acid from anaerobic respiration when O₂ supply is insufficient during intense exercise." },
+    { "front": "Anaerobic respiration in yeast?", "back": "Glucose → Ethanol + CO₂ + 2 ATP (fermentation). Used in brewing and baking." },
+    { "front": "What is haemoglobin?", "back": "Respiratory pigment in RBCs with high O₂ affinity. Forms oxyhaemoglobin in lungs, releases O₂ at tissues." },
+    { "front": "What is double circulation?", "back": "Blood passes through the heart TWICE per cycle — pulmonary circuit (to lungs) and systemic circuit (to body)." },
+    { "front": "Xylem vs Phloem?", "back": "Xylem: water + minerals, upward only, physical forces. Phloem: food (sucrose), both directions, needs ATP energy." },
+    { "front": "What is transpiration?", "back": "Loss of water vapour from aerial plant parts (mainly stomata). Creates suction that pulls water up through xylem." },
+    { "front": "What is a nephron?", "back": "Structural + functional unit of kidney. Includes glomerulus, Bowman's capsule, and renal tubule. Filters blood to form urine." },
+    { "front": "How much filtrate do kidneys produce daily?", "back": "~180 L/day filtered, but only 1-2 L excreted as urine. ~99% is reabsorbed by tubules." },
+    { "front": "How do plants excrete waste?", "back": "Gases via stomata/lenticels, excess water via transpiration, other wastes stored in vacuoles, as resins/gums, or in shed leaves." },
+    { "front": "Normal blood pressure?", "back": "120/80 mm Hg (120 = systolic during contraction, 80 = diastolic during relaxation)" }
+  ],
+  "practiceQuestions": [
+    {
+      "id": "pq1",
+      "type": "mcq",
+      "marks": 1,
+      "tags": ["excretion"],
+      "question": "The kidneys in human beings are part of the system for:",
+      "options": ["Nutrition", "Respiration", "Excretion", "Transportation"],
+      "correct": 2,
+      "answer": "The kidneys are the primary excretory organs in humans, filtering blood to remove nitrogenous waste products like urea.",
+      "isExamTip": false
+    },
+    {
+      "id": "pq2",
+      "type": "mcq",
+      "marks": 1,
+      "tags": ["transportation", "plants"],
+      "question": "The xylem in plants is responsible for transport of:",
+      "options": ["Water only", "Food (sugars)", "Water and minerals", "Hormones"],
+      "correct": 2,
+      "answer": "Xylem transports BOTH water and dissolved minerals from roots upward to all parts of the plant.",
+      "isExamTip": false
+    },
+    {
+      "id": "pq3",
+      "type": "mcq",
+      "marks": 1,
+      "tags": ["nutrition", "photosynthesis"],
+      "question": "Autotrophic nutrition requires which of the following?",
+      "options": ["CO₂ only", "Water and chlorophyll only", "Sunlight only", "CO₂, water, chlorophyll, and sunlight"],
+      "correct": 3,
+      "answer": "Autotrophic nutrition (photosynthesis) requires ALL of: CO₂ + water as raw materials, chlorophyll as light-absorbing pigment, and sunlight as energy source.",
+      "isExamTip": false
+    },
+    {
+      "id": "pq4",
+      "type": "mcq",
+      "marks": 1,
+      "tags": ["respiration"],
+      "question": "The breakdown of pyruvate to CO₂, water and energy takes place in the:",
+      "options": ["Cytoplasm", "Mitochondria", "Chloroplast", "Nucleus"],
+      "correct": 1,
+      "answer": "Aerobic breakdown of pyruvate occurs inside the mitochondria, producing CO₂, water, and large amounts of ATP energy.",
+      "isExamTip": false
+    },
+    {
+      "id": "pq5",
+      "type": "short",
+      "marks": 2,
+      "tags": ["nutrition", "digestion"],
+      "question": "What is the role of saliva in the digestion of food?",
+      "answer": "Saliva serves two roles: (1) Salivary amylase enzyme breaks starch into simple sugars — the first step of chemical digestion. (2) Mucus in saliva lubricates food, making it slippery enough to swallow as a bolus.",
+      "isExamTip": false
+    },
+    {
+      "id": "pq6",
+      "type": "short",
+      "marks": 2,
+      "tags": ["nutrition", "digestion"],
+      "question": "How are fats digested in our bodies? Where does this process take place?",
+      "answer": "Fat digestion occurs in the small intestine. Bile juice from the liver emulsifies fats (breaks large globules into tiny droplets). Then lipase from the pancreas breaks these into fatty acids and glycerol, which are absorbed through the lacteal vessels in villi.",
+      "isExamTip": false
+    },
+    {
+      "id": "pq7",
+      "type": "short",
+      "marks": 3,
+      "tags": ["respiration"],
+      "question": "Differentiate between aerobic and anaerobic respiration.",
+      "answer": "Aerobic: requires O₂, occurs in mitochondria, produces CO₂ + H₂O + 36-38 ATP, complete glucose breakdown. Anaerobic: no O₂ needed, occurs in cytoplasm, produces ethanol+CO₂ (yeast) or lactic acid (muscles) + only 2 ATP, incomplete breakdown.",
+      "isExamTip": false
+    },
+    {
+      "id": "pq8",
+      "type": "long",
+      "marks": 5,
+      "tags": ["transportation", "heart"],
+      "question": "Describe double circulation of blood in human beings. Why is it necessary?",
+      "answer": "Double circulation means blood passes through the heart twice per cycle. (1) Pulmonary: deoxygenated blood → right side of heart → lungs → oxygenated. (2) Systemic: oxygenated blood → left side → entire body → deoxygenated → right side.\n\nIt is necessary because: (a) prevents mixing of oxygenated/deoxygenated blood, ensuring maximum O₂ delivery; (b) allows high systemic pressure (from thick-walled left ventricle) for efficient O₂ delivery to all tissues; (c) enables warm-bloodedness by supporting constant metabolic rate.",
+      "isExamTip": false
+    },
+    {
+      "id": "pq9",
+      "type": "long",
+      "marks": 5,
+      "tags": ["transportation", "plants"],
+      "question": "How are water and minerals transported in plants? Explain the role of transpiration.",
+      "answer": "Water transport through xylem: (1) Root cells actively absorb ions, lowering water potential. Water enters by osmosis, building root pressure. (2) This pushes water up into xylem. (3) Transpiration — evaporation of water from leaves through stomata — creates a powerful suction (transpiration pull) that acts like a pump, drawing water up even in tall trees.\n\nRole of transpiration: Creates continuous upward water flow, aids in absorption of water and minerals from soil, helps in temperature regulation of the plant.",
+      "isExamTip": false
+    },
+    {
+      "id": "pq10",
+      "type": "mcq",
+      "marks": 1,
+      "tags": ["excretion", "kidney"],
+      "question": "Which is the structural and functional unit of the kidney?",
+      "options": ["Alveolus", "Nephron", "Glomerulus", "Ureter"],
+      "correct": 1,
+      "answer": "The nephron is the functional unit of the kidney. Each kidney contains ~1 million nephrons, each capable of filtering blood and forming urine independently.",
+      "isExamTip": true
+    },
+    {
+      "id": "pq11",
+      "type": "short",
+      "marks": 2,
+      "tags": ["transportation"],
+      "question": "Compare the structure and function of alveoli and nephrons.",
+      "answer": "Both are functional units with thin walls and rich blood supply. Alveoli: in lungs, site of O₂/CO₂ exchange by diffusion (passive). Nephrons: in kidneys, site of blood filtration under pressure + selective reabsorption (active). Both have very large total surface area from being present in millions, maximising efficiency.",
+      "isExamTip": true
+    },
+    {
+      "id": "pq12",
+      "type": "mcq",
+      "marks": 1,
+      "tags": ["nutrition"],
+      "question": "Why do herbivores have longer small intestines than carnivores?",
+      "options": ["They eat more food", "Cellulose is harder to digest and needs more time", "Their stomachs are smaller", "They don't have HCl"],
+      "correct": 1,
+      "answer": "Cellulose (in plant cell walls) requires much more time and enzyme activity to digest. A longer intestine allows more time for cellulose-digesting bacteria and enzymes to break it down.",
+      "isExamTip": true
+    }
+  ]
+}
+;</script>
+<script>/* progress.js */
+/**
+ * progress.js — Progress Tracker Component
+ *
+ * Manages all student progress state: completed concepts, quiz scores,
+ * bookmarks, streaks, and overall chapter completion.
+ * Uses localStorage for persistence across sessions.
+ */
+
+class ProgressTracker {
+  constructor(chapterId) {
+    this.chapterId = chapterId;
+    this.storageKey = `learn_progress_${chapterId}`;
+    this.state = this._loadState();
+  }
+
+  // ─── Private: Load from localStorage ───────────────────────────────
+  _loadState() {
+    try {
+      const saved = localStorage.getItem(this.storageKey);
+      if (saved) return JSON.parse(saved);
+    } catch (e) {
+      console.warn('[Progress] Could not load saved state:', e);
+    }
+    // Default fresh state
+    return {
+      completedConcepts: [],       // array of concept IDs
+      quizResults: {},             // { quizId: { answer, correct, attempts } }
+      incorrectQueue: [],          // IDs of incorrectly-answered questions for adaptive repeat
+      bookmarks: [],               // array of concept IDs
+      streak: 1,
+      lastVisit: null,
+      quizzesCompleted: 0,
+      totalScore: 0,
+      totalPossible: 0,
+    };
+  }
+
+  // ─── Private: Persist to localStorage ──────────────────────────────
+  _save() {
+    try {
+      localStorage.setItem(this.storageKey, JSON.stringify(this.state));
+    } catch (e) {
+      console.warn('[Progress] Could not save state:', e);
+    }
+  }
+
+  // ─── Streak Tracking ───────────────────────────────────────────────
+  /**
+   * Call once on app load. Increments streak if user visited yesterday,
+   * resets to 1 if they skipped a day, preserves if same day.
+   */
+  updateStreak() {
+    const today = new Date().toDateString();
+    const last = this.state.lastVisit;
+
+    if (last !== today) {
+      const yesterday = new Date(Date.now() - 86_400_000).toDateString();
+      if (last === yesterday) {
+        this.state.streak = (this.state.streak || 1) + 1;
+      } else if (!last) {
+        this.state.streak = 1;
+      } else {
+        // Missed a day — reset streak
+        this.state.streak = 1;
+      }
+      this.state.lastVisit = today;
+      this._save();
+    }
+
+    return this.state.streak;
+  }
+
+  // ─── Concept Completion ─────────────────────────────────────────────
+  markConceptDone(conceptId) {
+    if (!this.state.completedConcepts.includes(conceptId)) {
+      this.state.completedConcepts.push(conceptId);
+      this._save();
+      return true; // was newly completed
+    }
+    return false; // already completed
+  }
+
+  isConceptDone(conceptId) {
+    return this.state.completedConcepts.includes(conceptId);
+  }
+
+  getCompletedCount() {
+    return this.state.completedConcepts.length;
+  }
+
+  // ─── Quiz Results ───────────────────────────────────────────────────
+  /**
+   * Record a quiz answer. Tracks correctness, attempt count.
+   * Adds incorrect questions to the adaptive repeat queue.
+   */
+  recordQuizAnswer(quizId, selectedIndex, correctIndex, conceptId) {
+    const isCorrect = selectedIndex === correctIndex;
+
+    const existing = this.state.quizResults[quizId] || { attempts: 0, correct: false };
+    const wasAlreadyCorrect = existing.correct;
+
+    this.state.quizResults[quizId] = {
+      answer: selectedIndex,
+      correct: isCorrect,
+      attempts: existing.attempts + 1,
+      conceptId,
+    };
+
+    // Adaptive queue: add to retry queue if wrong, remove if now correct
+    if (!isCorrect) {
+      if (!this.state.incorrectQueue.includes(quizId)) {
+        this.state.incorrectQueue.push(quizId);
+      }
+    } else {
+      this.state.incorrectQueue = this.state.incorrectQueue.filter(id => id !== quizId);
+    }
+
+    // Track aggregate score (only count first correct attempt for fairness)
+    if (isCorrect && !wasAlreadyCorrect) {
+      this.state.totalScore += 1;
+      this.state.quizzesCompleted += 1;
+    } else if (!existing.correct) {
+      this.state.totalPossible += 0; // penalty-free scoring — only reward correct
+    }
+
+    this._save();
+    return isCorrect;
+  }
+
+  getQuizResult(quizId) {
+    return this.state.quizResults[quizId] || null;
+  }
+
+  /**
+   * Returns the adaptive repeat queue — questions answered incorrectly
+   * that should be shown again in Practice or Review mode.
+   */
+  getRetryQueue() {
+    return [...this.state.incorrectQueue];
+  }
+
+  getQuizStats() {
+    const totalAnswered = Object.keys(this.state.quizResults).length;
+    const totalCorrect = Object.values(this.state.quizResults).filter(r => r.correct).length;
+    return { totalAnswered, totalCorrect, accuracy: totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0 };
+  }
+
+  // ─── Bookmarks ─────────────────────────────────────────────────────
+  toggleBookmark(conceptId) {
+    const idx = this.state.bookmarks.indexOf(conceptId);
+    if (idx === -1) {
+      this.state.bookmarks.push(conceptId);
+      this._save();
+      return true; // added
+    } else {
+      this.state.bookmarks.splice(idx, 1);
+      this._save();
+      return false; // removed
+    }
+  }
+
+  isBookmarked(conceptId) {
+    return this.state.bookmarks.includes(conceptId);
+  }
+
+  getBookmarks() {
+    return [...this.state.bookmarks];
+  }
+
+  // ─── Summary Stats ──────────────────────────────────────────────────
+  getSummary() {
+    return {
+      completedConcepts: this.state.completedConcepts.length,
+      bookmarks: this.state.bookmarks.length,
+      streak: this.state.streak,
+      quizStats: this.getQuizStats(),
+      retryQueueLength: this.state.incorrectQueue.length,
+    };
+  }
+
+  // ─── Per-Landmark Progress ──────────────────────────────────────────
+  getLandmarkProgress(landmark, allConcepts) {
+    const landmarkConcepts = allConcepts.filter(c => c.landmark === landmark.id);
+    const done = landmarkConcepts.filter(c => this.isConceptDone(c.id));
+    return {
+      total: landmarkConcepts.length,
+      completed: done.length,
+      percentage: landmarkConcepts.length > 0
+        ? Math.round((done.length / landmarkConcepts.length) * 100)
+        : 0,
+      isComplete: done.length === landmarkConcepts.length,
+    };
+  }
+
+  // ─── Reset (for testing / user request) ────────────────────────────
+  reset() {
+    localStorage.removeItem(this.storageKey);
+    this.state = this._loadState();
+  }
+}
+
+</script>
+<script>/* quiz.js */
+/**
+ * quiz.js — Adaptive Quiz Engine
+ *
+ * Renders quiz questions for a concept and handles answer evaluation.
+ * Integrates with ProgressTracker for adaptive repetition:
+ * wrongly answered questions are queued for later review.
+ *
+ * Supports three difficulty levels (1=easy, 2=medium, 3=hard) and
+ * adjusts visual cues accordingly.
+ */
+
+class QuizEngine {
+  /**
+   * @param {ProgressTracker} progressTracker - the shared progress instance
+   */
+  constructor(progressTracker) {
+    this.progress = progressTracker;
+  }
+
+  // ─── Difficulty Label ───────────────────────────────────────────────
+  _difficultyLabel(level) {
+    return ['', 'Easy', 'Medium', 'Hard'][level] || 'Medium';
+  }
+
+  _difficultyColor(level) {
+    return ['', 'var(--accent)', 'var(--yellow)', 'var(--red)'][level] || 'var(--yellow)';
+  }
+
+  // ─── Render all quiz questions for a concept ─────────────────────────
+  /**
+   * Builds and returns a container element with all quiz questions.
+   * Automatically restores previously-answered state from progress tracker.
+   *
+   * @param {Object} concept - the concept object with quiz array
+   * @returns {HTMLElement}
+   */
+  render(concept) {
+    if (!concept.quiz || concept.quiz.length === 0) return null;
+
+    const section = document.createElement('div');
+    section.className = 'quiz-section card';
+    section.innerHTML = `
+      <div class="quiz-header">
+        <span class="quiz-icon">🧠</span>
+        <span class="quiz-title">Quick Check</span>
+        <span class="quiz-count">${concept.quiz.length} question${concept.quiz.length > 1 ? 's' : ''}</span>
+      </div>
+    `;
+
+    concept.quiz.forEach((q, idx) => {
+      const qEl = this._renderQuestion(concept.id, q, idx);
+      section.appendChild(qEl);
+    });
+
+    return section;
+  }
+
+  // ─── Render a single question ─────────────────────────────────────
+  _renderQuestion(conceptId, q, idx) {
+    const savedResult = this.progress.getQuizResult(q.id);
+    const isAnswered = !!savedResult;
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'quiz-q' + (isAnswered ? ' answered' : '');
+    wrapper.id = `qq-${q.id}`;
+    wrapper.dataset.qid = q.id;
+
+    // Difficulty badge
+    const diffBadge = q.difficulty
+      ? `<span class="q-difficulty" style="color:${this._difficultyColor(q.difficulty)}">${this._difficultyLabel(q.difficulty)}</span>`
+      : '';
+
+    wrapper.innerHTML = `
+      <div class="quiz-q-meta">${diffBadge}</div>
+      <div class="quiz-q-text">${idx + 1}. ${q.question}</div>
+      <div class="quiz-options" id="opts-${q.id}">
+        ${q.options.map((opt, oi) => `
+          <button
+            class="quiz-option"
+            data-index="${oi}"
+            onclick="window.__quizEngine.handleAnswer('${q.id}', ${oi}, ${q.correct}, ${conceptId})"
+          >${opt}</button>
+        `).join('')}
+      </div>
+      <div class="quiz-feedback" id="fb-${q.id}"></div>
+    `;
+
+    // If already answered, restore the visual state immediately
+    if (isAnswered) {
+      // Use requestAnimationFrame to ensure DOM is ready
+      requestAnimationFrame(() => {
+        this._applyAnswerState(q.id, savedResult.answer, q.correct, q.explanation, true);
+      });
+    }
+
+    return wrapper;
+  }
+
+  // ─── Handle Answer Submission ──────────────────────────────────────
+  /**
+   * Called when a student clicks an option. Records the answer, updates
+   * the UI with correct/wrong highlighting, and shows the explanation.
+   */
+  handleAnswer(qid, selectedIndex, correctIndex, conceptId) {
+    // Find the quiz question data (search all concepts)
+    const explanation = this._getExplanation(qid);
+
+    // Record in progress tracker (adaptive logic happens inside)
+    const isCorrect = this.progress.recordQuizAnswer(qid, selectedIndex, correctIndex, conceptId);
+
+    // Update UI
+    this._applyAnswerState(qid, selectedIndex, correctIndex, explanation, false);
+
+    // Emit event so app.js can update stats display
+    document.dispatchEvent(new CustomEvent('quizAnswered', {
+      detail: { qid, isCorrect, conceptId }
+    }));
+  }
+
+  // ─── Apply visual answer state ──────────────────────────────────────
+  _applyAnswerState(qid, selectedIndex, correctIndex, explanation, isRestoring) {
+    const optContainer = document.getElementById(`opts-${qid}`);
+    const fb = document.getElementById(`fb-${qid}`);
+    const wrapper = document.getElementById(`qq-${qid}`);
+
+    if (!optContainer || !fb) return;
+
+    const isCorrect = selectedIndex === correctIndex;
+
+    // Disable all buttons
+    optContainer.querySelectorAll('.quiz-option').forEach((btn, i) => {
+      btn.disabled = true;
+      btn.classList.remove('correct', 'wrong', 'missed');
+
+      if (i === correctIndex) {
+        btn.classList.add('correct'); // always highlight the right answer
+      }
+      if (i === selectedIndex && !isCorrect) {
+        btn.classList.add('wrong'); // highlight wrong choice in red
+      }
+    });
+
+    // Show feedback explanation
+    fb.className = `quiz-feedback show ${isCorrect ? 'correct' : 'wrong'}`;
+    fb.innerHTML = `
+      <span class="fb-icon">${isCorrect ? '✓' : '✗'}</span>
+      <span>${isCorrect ? 'Correct! ' : 'Incorrect. '}${explanation || ''}</span>
+    `;
+
+    if (wrapper) wrapper.classList.add('answered');
+
+    // Animate the feedback in (skip animation when restoring old state)
+    if (!isRestoring) {
+      fb.style.animation = 'none';
+      requestAnimationFrame(() => {
+        fb.style.animation = '';
+        fb.classList.add('animate-in');
+      });
+    }
+  }
+
+  // ─── Helper: find explanation from loaded chapter data ─────────────
+  _getExplanation(qid) {
+    // Explanation is stored in window.__chapterData set by app.js
+    const data = window.__chapterData;
+    if (!data) return '';
+    for (const concept of data.concepts) {
+      const q = concept.quiz?.find(q => q.id === qid);
+      if (q) return q.explanation;
+    }
+    return '';
+  }
+
+  // ─── Build a focused Retry Quiz from the adaptive queue ─────────────
+  /**
+   * Creates a standalone quiz section from the retry queue.
+   * This is used in the Practice view to serve only incorrectly-answered Qs.
+   *
+   * @param {Array} allConcepts - full concept list to look up questions
+   * @returns {HTMLElement|null}
+   */
+  renderRetryQuiz(allConcepts) {
+    const retryIds = this.progress.getRetryQueue();
+    if (retryIds.length === 0) return null;
+
+    const retryQuestions = [];
+    for (const concept of allConcepts) {
+      for (const q of (concept.quiz || [])) {
+        if (retryIds.includes(q.id)) {
+          retryQuestions.push({ ...q, conceptId: concept.id });
+        }
+      }
+    }
+
+    if (retryQuestions.length === 0) return null;
+
+    const section = document.createElement('div');
+    section.className = 'quiz-section card retry-quiz';
+    section.innerHTML = `
+      <div class="quiz-header">
+        <span class="quiz-icon">🔁</span>
+        <span class="quiz-title">Adaptive Review</span>
+        <span class="quiz-count" style="color:var(--red)">${retryQuestions.length} to retry</span>
+      </div>
+      <p style="font-size:13px;color:var(--text3);margin-bottom:16px;">These are questions you got wrong before. Try them again!</p>
+    `;
+
+    retryQuestions.forEach((q, idx) => {
+      const qEl = this._renderQuestion(q.conceptId, q, idx);
+      section.appendChild(qEl);
+    });
+
+    return section;
+  }
+}
+
+</script>
+<script>/* conceptViewer.js */
+/**
+ * conceptViewer.js — Concept Viewer Component
+ *
+ * Responsible for rendering a single concept's full learning page:
+ * - Header with metadata
+ * - Formatted main content (with markdown-lite parsing)
+ * - Highlight boxes (important / tip / formula / example)
+ * - Optional diagram image
+ * - Navigation footer (prev / next / mark done)
+ *
+ * It does NOT manage quizzes (handled by QuizEngine) or
+ * progress (handled by ProgressTracker) — it receives what it needs.
+ */
+
+class ConceptViewer {
+  /**
+   * @param {HTMLElement} container - DOM element to render into
+   * @param {Object} chapterData - full loaded chapter JSON
+   * @param {ProgressTracker} progress - shared progress instance
+   */
+  constructor(container, chapterData, progress) {
+    this.container = container;
+    this.data = chapterData;
+    this.progress = progress;
+  }
+
+  // ─── Find prev / next concept ─────────────────────────────────────
+  _adjacentConcepts(conceptId) {
+    const idx = this.data.concepts.findIndex(c => c.id === conceptId);
+    return {
+      prev: idx > 0 ? this.data.concepts[idx - 1] : null,
+      next: idx < this.data.concepts.length - 1 ? this.data.concepts[idx + 1] : null,
+      index: idx,
+    };
+  }
+
+  // ─── Get landmark info for a concept ─────────────────────────────
+  _getLandmark(landmarkId) {
+    return this.data.landmarks.find(l => l.id === landmarkId);
+  }
+
+  // ─── Markdown-lite: bold, newlines, bullet lists ───────────────────
+  _formatContent(text) {
+    return text
+      // Bold: **text** → <strong>text</strong>
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      // Italic: *text* → <em>text</em>
+      .replace(/(?<!\*)\*(?!\*)(.*?)(?<!\*)\*(?!\*)/g, '<em>$1</em>')
+      // Newline bullet lists: lines starting with "- " or "* "
+      .replace(/^[-*] (.+)/gm, '<li>$1</li>')
+      // Wrap consecutive <li> in a <ul>
+      .replace(/(<li>.*<\/li>)/gs, '<ul>$1</ul>')
+      // Numbered lists: "1. " at start of line
+      .replace(/^\d+\. (.+)/gm, '<li>$1</li>')
+      // Double newlines → paragraph breaks
+      .split('\n\n').map(para => {
+        para = para.trim();
+        if (!para) return '';
+        // If it's already a list block, don't wrap in <p>
+        if (para.startsWith('<ul>') || para.startsWith('<li>')) return para;
+        return `<p>${para.replace(/\n/g, '<br>')}</p>`;
+      }).join('');
+  }
+
+  // ─── Render a highlight box ────────────────────────────────────────
+  _renderHighlight(h) {
+    const typeClass = {
+      important: 'box-important',
+      tip: 'box-tip',
+      formula: 'box-formula',
+      example: 'box-example',
+    }[h.type] || 'box-tip';
+
+    const iconMap = {
+      important: '⚠️',
+      tip: '💡',
+      formula: '🧪',
+      example: '📌',
+    };
+
+    return `
+      <div class="${typeClass}">
+        <div class="box-label">${iconMap[h.type] || '•'} ${h.label}</div>
+        <div class="box-text">${h.text.replace(/\n/g, '<br>')}</div>
+      </div>
+    `;
+  }
+
+  // ─── Render difficulty badge ───────────────────────────────────────
+  _difficultyBadge(level) {
+    const labels = ['', 'Foundational', 'Standard', 'Advanced'];
+    const colors = ['', 'var(--accent)', 'var(--yellow)', 'var(--red)'];
+    if (!level) return '';
+    return `<span class="concept-difficulty" style="color:${colors[level]}">● ${labels[level]}</span>`;
+  }
+
+  // ─── Main render method ────────────────────────────────────────────
+  /**
+   * Renders the full concept page into `this.container`.
+   * The QuizEngine renders separately and is injected after this call.
+   *
+   * @param {Object} concept - the concept to display
+   * @param {Function} onPrev - callback for previous button
+   * @param {Function} onNext - callback for next button
+   * @param {Function} onMarkDone - callback for "Mark Complete" button
+   */
+  render(concept, onPrev, onNext, onMarkDone) {
+    const lm = this._getLandmark(concept.landmark);
+    const { prev, next, index } = this._adjacentConcepts(concept.id);
+    const isDone = this.progress.isConceptDone(concept.id);
+    const isBookmarked = this.progress.isBookmarked(concept.id);
+    const total = this.data.concepts.length;
+
+    // Tags HTML
+    const tagsHtml = (concept.tags || [])
+      .filter(t => t !== 'exam-important') // rendered separately as badge
+      .map(t => `<span class="concept-tag-pill">${t}</span>`)
+      .join('');
+
+    const isExamImportant = (concept.tags || []).includes('exam-important');
+
+    // Highlight boxes HTML
+    const highlightsHtml = (concept.highlights || [])
+      .map(h => this._renderHighlight(h))
+      .join('');
+
+    // Diagram section
+    const diagramHtml = concept.diagram
+      ? `<div class="concept-diagram-wrap">
+           <img src="${concept.diagram}" alt="${concept.title} diagram" class="concept-diagram"
+                onerror="this.parentElement.style.display='none'">
+           <div class="diagram-label">📊 Diagram: ${concept.title}</div>
+         </div>`
+      : '';
+
+    this.container.innerHTML = `
+      <!-- Navigation bar -->
+      <div class="concept-nav">
+        <button class="back-btn" id="btn-back" title="Back">←</button>
+        <div class="concept-nav-info">
+          <div class="concept-nav-title">${concept.title}</div>
+          <div class="concept-nav-lm">${lm.icon} ${lm.name}</div>
+        </div>
+        <div class="concept-progress-mini">${index + 1} / ${total}</div>
+      </div>
+
+      <!-- Progress bar strip -->
+      <div class="concept-progress-strip">
+        <div class="concept-progress-fill" style="width:${((index + 1) / total) * 100}%"></div>
+      </div>
+
+      <!-- Header card -->
+      <div class="concept-header card">
+        <div class="concept-header-meta">
+          ${isExamImportant ? '<span class="exam-badge">⭐ High Exam Weightage</span>' : ''}
+          ${this._difficultyBadge(concept.difficulty)}
+          <span class="concept-time">⏱ ~${concept.estimatedMinutes} min</span>
+        </div>
+        <h2 class="concept-title">${concept.title}</h2>
+        <p class="concept-subtitle">${concept.subtitle}</p>
+        ${tagsHtml ? `<div class="concept-tags">${tagsHtml}</div>` : ''}
+        <button class="bookmark-btn ${isBookmarked ? 'active' : ''}" id="btn-bookmark" title="Bookmark">
+          ${isBookmarked ? '🔖' : '🔖'}
+          <span>${isBookmarked ? 'Bookmarked' : 'Bookmark'}</span>
+        </button>
+      </div>
+
+      <!-- Main content -->
+      <div class="concept-section card">
+        <div class="concept-section-title">EXPLANATION</div>
+        <div class="concept-body">
+          ${this._formatContent(concept.content)}
+        </div>
+        ${highlightsHtml}
+      </div>
+
+      <!-- Diagram (if present) -->
+      ${diagramHtml}
+
+      <!-- Quiz placeholder — QuizEngine injects here -->
+      <div id="quiz-mount"></div>
+
+      <!-- Footer navigation -->
+      <div class="concept-footer">
+        <button class="btn-secondary" id="btn-prev" ${!prev ? 'disabled' : ''}>
+          ← ${prev ? prev.title.slice(0, 20) + (prev.title.length > 20 ? '…' : '') : 'Start'}
+        </button>
+        ${isDone
+          ? `<button class="btn-secondary" id="btn-next" ${!next ? 'disabled' : ''}>
+               ${next ? 'Next →' : '🎉 Chapter Done'}
+             </button>`
+          : `<button class="btn-primary" id="btn-done">Mark Complete ✓</button>`
+        }
+      </div>
+    `;
+
+    // Attach event listeners after render
+    this.container.querySelector('#btn-back')?.addEventListener('click', () => {
+      document.dispatchEvent(new CustomEvent('navigate', { detail: { to: 'view-learn' } }));
+    });
+
+    this.container.querySelector('#btn-prev')?.addEventListener('click', () => {
+      if (prev) onPrev(prev.id);
+    });
+
+    const nextBtn = this.container.querySelector('#btn-next');
+    nextBtn?.addEventListener('click', () => {
+      if (next) onNext(next.id);
+    });
+
+    this.container.querySelector('#btn-done')?.addEventListener('click', () => {
+      onMarkDone(concept.id, next?.id || null);
+    });
+
+    this.container.querySelector('#btn-bookmark')?.addEventListener('click', (e) => {
+      const added = this.progress.toggleBookmark(concept.id);
+      const btn = e.currentTarget;
+      btn.classList.toggle('active', added);
+      btn.querySelector('span').textContent = added ? 'Bookmarked' : 'Bookmark';
+      document.dispatchEvent(new CustomEvent('bookmarkToggled', { detail: { conceptId: concept.id, added } }));
+    });
+  }
+
+  // ─── Update the "Mark Done" button to show "Next →" after completion ──
+  swapDoneToNext(nextConceptId) {
+    const footer = this.container.querySelector('.concept-footer');
+    if (!footer) return;
+
+    const doneBtn = footer.querySelector('#btn-done');
+    if (!doneBtn) return;
+
+    doneBtn.outerHTML = nextConceptId
+      ? `<button class="btn-secondary" id="btn-next">Next →</button>`
+      : `<button class="btn-secondary" disabled>🎉 Chapter Done</button>`;
+
+    if (nextConceptId) {
+      footer.querySelector('#btn-next')?.addEventListener('click', () => {
+        document.dispatchEvent(new CustomEvent('navigate', {
+          detail: { to: 'view-concept', conceptId: nextConceptId }
+        }));
+      });
+    }
+  }
+}
+
+</script>
+<script>/* chat.js */
+/**
+ * chat.js — AI Doubt Assistant Component
+ *
+ * Connects to the Anthropic Claude API to provide real-time
+ * biology tutoring. Uses the current concept as context so
+ * Claude gives targeted, relevant answers.
+ *
+ * Falls back gracefully to a pattern-matching local responder
+ * if the API call fails (network issues, rate limits, etc.).
+ */
+
+class ChatAssistant {
+  /**
+   * @param {HTMLElement} messagesEl - scrollable message container
+   * @param {Object} chapterData - full chapter JSON for context
+   */
+  constructor(messagesEl, chapterData) {
+    this.messagesEl = messagesEl;
+    this.chapterData = chapterData;
+    this.currentConceptId = null;   // updated by app.js as student navigates
+    this.conversationHistory = [];  // for multi-turn context
+  }
+
+  // ─── Public: update context when student changes concept ───────────
+  setCurrentConcept(conceptId) {
+    this.currentConceptId = conceptId;
+  }
+
+  // ─── Main entry point: send a question ─────────────────────────────
+  async ask(question) {
+    if (!question.trim()) return;
+
+    // 1. Show user message immediately
+    this.addMessage(question, 'user');
+    this.conversationHistory.push({ role: 'user', content: question });
+
+    // 2. Show typing indicator
+    const typingId = this._showTyping();
+
+    // 3. Get AI response ─────────────────────────────────────────────
+    //    _callAPI throws on ANY failure (network error, 4xx, 5xx, parse error).
+    //    The catch block falls back to the local pattern-matching responder.
+    //    Once the API is known to be unavailable, we skip it on future calls
+    //    to avoid the latency of a doomed request.
+    let answer;
+    if (this._apiAvailable === false) {
+      // API already confirmed unavailable this session — go straight to fallback
+      answer = this._localFallback(question);
+    } else {
+      try {
+        answer = await this._callAPI(question);
+        this._apiAvailable = true; // confirmed working
+      } catch (err) {
+        console.warn('[Chat] API unavailable, switching to local fallback:', err.message);
+        this._apiAvailable = false;
+        answer = this._localFallback(question);
+
+        // Show a one-time notice so the student knows what happened
+        if (!this._shownFallbackNotice) {
+          this._shownFallbackNotice = true;
+          this._showSystemNotice(
+            '⚡ Running in offline mode — AI tutor is answering from local knowledge. ' +
+            'To enable live AI, add your Anthropic API key to components/chat.js.'
+          );
+        }
+      }
+    }
+
+    // 4. Remove typing, show response
+    this._removeTyping(typingId);
+    this.addMessage(answer, 'ai');
+    this.conversationHistory.push({ role: 'assistant', content: answer });
+
+    // Keep history manageable (last 10 turns = 20 messages)
+    if (this.conversationHistory.length > 20) {
+      this.conversationHistory = this.conversationHistory.slice(-20);
+    }
+  }
+
+  // ─── Anthropic API call ────────────────────────────────────────────
+  /**
+   * Calls the Anthropic Claude API with a biology tutor system prompt.
+   *
+   * ┌─────────────────────────────────────────────────────────────────┐
+   * │  TO ENABLE LIVE AI:                                             │
+   * │  Replace the empty string below with your Anthropic API key.   │
+   * │  Get one at: https://console.anthropic.com/                     │
+   * │                                                                 │
+   * │  const API_KEY = 'sk-ant-...your-key-here...';                  │
+   * │                                                                 │
+   * │  WARNING: Never commit a real key to a public GitHub repo.      │
+   * │  For production, use a backend proxy or environment variable.   │
+   * └─────────────────────────────────────────────────────────────────┘
+   *
+   * Without a key the server returns 401 → this method throws →
+   * ask() catches it and calls _localFallback() automatically.
+   */
+  async _callAPI(question) {
+    // ── API key ── set this to enable live AI responses ──────────────
+    const API_KEY = ''; // leave empty to use local fallback mode
+
+    const conceptContext = this._buildConceptContext();
+
+    const systemPrompt = `You are an expert, patient, and encouraging biology tutor for Class 10 students (age 14-16) studying the chapter "${this.chapterData.chapter}".
+
+Your teaching style:
+- Use simple, clear language appropriate for 14-16 year olds
+- Break complex ideas into numbered steps or bullet points when helpful
+- Use relatable analogies and everyday comparisons
+- Always explain WHY, not just WHAT
+- Highlight exam-important points with "⭐ Exam Tip:" prefix
+- Keep answers focused and not overly long (2-4 paragraphs max unless asked for more)
+- Be warm and encouraging — never make students feel stupid
+
+${conceptContext}
+
+The student's chapter covers: Nutrition (photosynthesis, human digestion, Amoeba), Respiration (aerobic, anaerobic, lung structure), Transportation (blood, heart, blood vessels, plant xylem/phloem), and Excretion (kidneys, nephrons, plant excretion).
+
+Important formulas to know:
+- Photosynthesis: 6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O (chlorophyll + sunlight)
+- Aerobic respiration: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP
+- Anaerobic (yeast): Glucose → Ethanol + CO₂ + small ATP
+- Anaerobic (muscles): Glucose → Lactic Acid + small ATP`;
+
+    // Build request headers
+    const headers = {
+      'Content-Type': 'application/json',
+      'anthropic-version': '2023-06-01',
+      // Required for direct browser-to-API calls (bypasses CORS restriction)
+      'anthropic-dangerous-direct-browser-access': 'true',
+    };
+    // Only add x-api-key if one is configured — omitting it causes a clean 401
+    if (API_KEY) headers['x-api-key'] = API_KEY;
+
+    let response;
+    try {
+      response = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 600,
+          system: systemPrompt,
+          // Last 6 turns of conversation for multi-turn context
+          messages: this.conversationHistory.slice(-6),
+        }),
+      });
+    } catch (networkErr) {
+      // fetch() itself threw — CORS pre-flight blocked, no internet, etc.
+      throw new Error(`Network error reaching Anthropic API: ${networkErr.message}`);
+    }
+
+    if (!response.ok) {
+      const body = await response.text().catch(() => '');
+      if (response.status === 401) {
+        throw new Error('Anthropic API key missing or invalid (401). Set API_KEY in chat.js to enable live AI.');
+      }
+      throw new Error(`Anthropic API error ${response.status}: ${body.slice(0, 120)}`);
+    }
+
+    let data;
+    try {
+      data = await response.json();
+    } catch (parseErr) {
+      throw new Error(`Unexpected non-JSON response from Anthropic API: ${parseErr.message}`);
+    }
+
+    const text = (data.content || [])
+      .filter(b => b.type === 'text')
+      .map(b => b.text)
+      .join('');
+
+    if (!text) throw new Error('Anthropic API returned an empty response.');
+    return text;
+  }
+
+  // ─── Build current concept context string for system prompt ─────────
+  _buildConceptContext() {
+    if (!this.currentConceptId) return '';
+
+    const concept = this.chapterData.concepts.find(c => c.id === this.currentConceptId);
+    if (!concept) return '';
+
+    const lm = this.chapterData.landmarks.find(l => l.id === concept.landmark);
+
+    return `
+CURRENT CONTEXT: The student is currently studying the concept "${concept.title}" (${concept.subtitle}) in Landmark ${concept.landmark}: "${lm?.name}".
+
+Key content of this concept: ${concept.content.slice(0, 400)}...
+
+Tailor your answer to this topic if the question relates to it.`;
+  }
+
+  // ─── Local fallback (if API unavailable) ──────────────────────────
+  /**
+   * Pattern-based response for offline use or API failures.
+   * Covers the most common question types for this chapter.
+   */
+  _localFallback(question) {
+    const q = question.toLowerCase();
+
+    const patterns = [
+      {
+        match: ['photosynthesis', 'photo synthesis'],
+        answer: `**Photosynthesis** is how plants make their own food using sunlight 🌿\n\nThe equation is:\n**6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O**\n(in presence of chlorophyll and sunlight)\n\nThree key events: (1) Chlorophyll absorbs light, (2) Water is split to release O₂, (3) CO₂ is reduced to glucose.\n\n⭐ Exam Tip: Note that water appears on BOTH sides of the equation — 12 molecules go in, 6 come out as by-product.`
+      },
+      {
+        match: ['aerobic', 'aerobic respiration'],
+        answer: `**Aerobic Respiration** happens in the mitochondria when oxygen is available:\n\n**C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 36-38 ATP**\n\nFirst step: Glycolysis in cytoplasm breaks glucose → 2 pyruvate + 2 ATP.\nThen: Pyruvate enters mitochondria → fully broken down → lots of ATP.\n\nThis is far more efficient than anaerobic respiration (36-38 ATP vs just 2 ATP).`
+      },
+      {
+        match: ['anaerobic', 'lactic acid', 'fermentation', 'yeast', 'muscle cramp'],
+        answer: `**Anaerobic Respiration** happens when oxygen is insufficient:\n\n🍞 **In Yeast:** Glucose → Ethanol + CO₂ + 2 ATP (fermentation — used in bread making!)\n\n💪 **In Muscles:** Glucose → Lactic Acid + 2 ATP\n\nMuscle cramps during intense exercise happen because lactic acid builds up faster than the blood can clear it. Rest allows aerobic respiration to resume and lactic acid to break down.\n\n⭐ Exam Tip: Only 2 ATP produced anaerobically vs 36-38 aerobically!`
+      },
+      {
+        match: ['heart', 'double circulation', 'atrium', 'ventricle'],
+        answer: `The human heart has **4 chambers** for double circulation:\n\n🔴 **Right Atrium** → receives deoxygenated blood from body\n🔴 **Right Ventricle** → pumps it to lungs (pulmonary circuit)\n🟠 **Left Atrium** → receives oxygenated blood from lungs\n🟠 **Left Ventricle** → pumps to ENTIRE body (systemic circuit) — thickest walls!\n\nBlood passes through the heart TWICE per cycle — that's double circulation.\n\n⭐ Exam Tip: Pulmonary ARTERY carries deoxygenated blood (exception to the rule that arteries = oxygenated).`
+      },
+      {
+        match: ['nephron', 'kidney', 'urine', 'filtration', 'reabsorption'],
+        answer: `**Nephron** = the functional unit of the kidney (millions per kidney).\n\nUrine formation happens in 3 steps:\n1️⃣ **Filtration** — blood forced through glomerulus under pressure → filtrate enters Bowman's capsule\n2️⃣ **Reabsorption** — tubule reabsorbs glucose, amino acids, ~99% of water, useful salts\n3️⃣ **Secretion** — remaining urea + excess salts = concentrated urine\n\n⭐ Exam Tip: 180 L filtered daily, only 1-2 L excreted. The rest is reabsorbed!`
+      },
+      {
+        match: ['xylem', 'phloem', 'transpiration', 'plant transport'],
+        answer: `Plants have two transport highways:\n\n🌊 **Xylem** — Water + Minerals, only UPWARD, driven by physical forces (transpiration pull + root pressure). No energy needed!\n\n🍬 **Phloem** — Food (sucrose), BOTH directions, requires ATP energy for loading sucrose.\n\n**Transpiration** = water evaporation from leaves through stomata. This creates suction that pulls water all the way up from roots — even in tall trees!\n\n⭐ Exam Tip: Xylem = physical force. Phloem = metabolic energy. This distinction is frequently tested.`
+      },
+      {
+        match: ['digestion', 'alimentary', 'intestine', 'bile', 'saliva', 'amylase'],
+        answer: `Food's journey through the human alimentary canal:\n\n👄 **Mouth** — Salivary amylase breaks starch → simple sugars\n🔴 **Stomach** — HCl + Pepsin digest proteins; Mucus protects lining\n🟡 **Small Intestine** — Complete digestion! Bile (from liver) emulsifies fats; Pancreatic juice has lipase + trypsin; Villi absorb everything\n🟤 **Large Intestine** — Water absorbed; faeces formed\n\n⭐ Exam Tip: Bile is NOT an enzyme — it only emulsifies fats. Actual fat digestion is done by LIPASE.`
+      },
+    ];
+
+    for (const pattern of patterns) {
+      if (pattern.match.some(kw => q.includes(kw))) {
+        return pattern.answer;
+      }
+    }
+
+    return `That's a great question! I'm currently operating in offline mode, but here's what I can tell you:\n\nThis chapter covers: **Nutrition** (photosynthesis, digestion), **Respiration** (aerobic, anaerobic), **Transportation** (blood, heart, xylem, phloem), and **Excretion** (kidneys, nephrons).\n\nTry asking about one of these specific topics and I'll give you a detailed explanation. Or try questions like:\n- "What is photosynthesis?"\n- "Explain aerobic respiration"\n- "How does the heart work?"\n- "What are nephrons?"`;
+  }
+
+  // ─── Render a message bubble ─────────────────────────────────────
+  addMessage(text, role) {
+    const div = document.createElement('div');
+    div.className = `chat-msg ${role}`;
+
+    const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+    // Convert simple markdown: **bold**, numbered lists, bullet points
+    const formatted = this._formatText(text);
+
+    div.innerHTML = `
+      <div class="msg-bubble">${formatted}</div>
+      <div class="msg-meta">${role === 'ai' ? 'Bio Tutor · ' : ''}${now}</div>
+    `;
+
+    this.messagesEl.appendChild(div);
+    this.messagesEl.scrollTop = this.messagesEl.scrollHeight;
+    return div;
+  }
+
+  // ─── Format AI response text (simple markdown → HTML) ─────────────
+  _formatText(text) {
+    return text
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.*?)\*/g, '<em>$1</em>')
+      .replace(/\n\n/g, '</p><p>')
+      .replace(/\n/g, '<br>')
+      .replace(/^/, '<p>')
+      .replace(/$/, '</p>');
+  }
+
+  // ─── Typing indicator ──────────────────────────────────────────────
+  _showTyping() {
+    const id = 'typing-' + Date.now();
+    const div = document.createElement('div');
+    div.className = 'chat-msg ai typing-indicator';
+    div.id = id;
+    div.innerHTML = `
+      <div class="msg-bubble">
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+      </div>
+    `;
+    this.messagesEl.appendChild(div);
+    this.messagesEl.scrollTop = this.messagesEl.scrollHeight;
+    return id;
+  }
+
+  // ─── System notice (one-time status messages) ──────────────────────
+  _showSystemNotice(text) {
+    const div = document.createElement('div');
+    div.className = 'chat-msg system-notice';
+    div.innerHTML = `<div class="msg-bubble" style="
+      background: rgba(255,209,102,0.08);
+      border: 1px solid rgba(255,209,102,0.2);
+      color: #ffd166; font-size: 12px; text-align: center;
+    ">${text}</div>`;
+    this.messagesEl.appendChild(div);
+    this.messagesEl.scrollTop = this.messagesEl.scrollHeight;
+  }
+
+  _removeTyping(id) {
+    document.getElementById(id)?.remove();
+  }
+}
+
+</script>
+<script>/* app.js */
+/**
+ * app.js — Main Application Orchestrator
+ *
+ * Entry point loaded by index.html as:
+ *   <\x73cript type="module" src="app.js"><\/script>
+ *
+ * ES module imports below use paths RELATIVE TO THIS FILE (app.js),
+ * which lives at the project root alongside index.html.
+ *
+ * Required folder structure (must match exactly):
+ *
+ *   /                          ← repo / server root
+ *   ├── index.html
+ *   ├── app.js                 ← this file
+ *   ├── styles.css
+ *   ├── .nojekyll              ← prevents GitHub Pages from ignoring files
+ *   ├── components/
+ *   │   ├── progress.js
+ *   │   ├── quiz.js
+ *   │   ├── conceptViewer.js
+ *   │   └── chat.js
+ *   └── data/
+ *       └── life-processes.json
+ *
+ * HOW TO RUN LOCALLY (ES modules require HTTP — not file://):
+ *   python3 -m http.server 8080
+ *   → open http://localhost:8080
+ *
+ * HOW TO DEPLOY ON GITHUB PAGES:
+ *   1. Push all files above to the root of your repo's main branch.
+ *   2. Settings → Pages → Branch: main → Folder: / (root) → Save.
+ *   3. GitHub will serve index.html at https://username.github.io/repo-name/
+ */
+
+// ─── Component imports (paths relative to app.js at project root) ─────────
+// Each file exports a single named class. No build tools needed.
+// ─── Module-level singletons (set after data load) ─────────────────────
+let chapterData = null;
+let progress = null;
+let quizEngine = null;
+let conceptViewer = null;
+let chatAssistant = null;
+
+let currentView = 'view-dashboard';
+let previousView = 'view-dashboard';
+let searchDebounceTimer = null;
+
+// ─── INIT ───────────────────────────────────────────────────────────────
+// Modules are always deferred: the DOM is fully parsed before this runs.
+// A top-level async IIFE is cleaner than a DOMContentLoaded listener inside
+// a module — it avoids the edge case where the event already fired before
+// the listener was registered (possible in some caching scenarios).
+(async () => {
+  try {
+    await loadChapterData();
+    initComponents();
+    bindGlobalEvents();
+    progress.updateStreak();
+    showView('view-dashboard');
+
+    // ── Remove the boot overlay now that the app has initialised ──────
+    const overlay = document.getElementById('app-boot-overlay');
+    if (overlay) {
+      overlay.classList.add('hidden');
+      // Remove from DOM after fade-out so it doesn't block interaction
+      overlay.addEventListener('transitionend', () => overlay.remove(), { once: true });
+    }
+
+  } catch (err) {
+    console.error('[App] Fatal init error:', err);
+
+    // Update the boot overlay to show the error instead of replacing body
+    const overlay  = document.getElementById('app-boot-overlay');
+    const spinner  = overlay?.querySelector('.boot-spinner');
+    const bootText = overlay?.querySelector('.boot-text');
+    const errPanel = document.getElementById('boot-error');
+
+    if (spinner)  spinner.style.display  = 'none';
+    if (bootText) bootText.style.display = 'none';
+    if (errPanel) {
+      errPanel.style.display = 'block';
+      errPanel.innerHTML = `
+        <h2>⚠️ Failed to load chapter data</h2>
+        <p>${err.message}</p>
+        <p style="margin-top:12px">
+          Make sure <code>data/life-processes.json</code> exists and the app
+          is served over HTTP (not opened as a <code>file://</code> URL).
+        </p>`;
+    }
+  }
+})();
+
+// DATA LOADING (bundled)
+async function loadChapterData() {
+  const data = window.__BUNDLED_DATA;
+  if (!data || !data.concepts || !data.landmarks)
+    throw new Error("Bundled chapter data missing.");
+  chapterData = data;
+  window.__chapterData = chapterData;
+}
+
+// ─── COMPONENT INITIALISATION ───────────────────────────────────────────
+function initComponents() {
+  // Progress tracker (persists to localStorage)
+  progress = new ProgressTracker(chapterData.id);
+
+  // Quiz engine (needs progress for adaptive logic)
+  quizEngine = new QuizEngine(progress);
+  // Expose globally so quiz option onclick handlers can call it
+  window.__quizEngine = quizEngine;
+
+  // Concept viewer (renders into #view-concept .container)
+  conceptViewer = new ConceptViewer(
+    document.getElementById('concept-mount'),
+    chapterData,
+    progress
+  );
+
+  // Chat assistant (renders into #chat-messages)
+  chatAssistant = new ChatAssistant(
+    document.getElementById('chat-messages'),
+    chapterData
+  );
+
+  // Initial renders
+  renderDashboard();
+  renderConceptList();
+  renderPractice('all');
+  renderProgressView();
+  updateTopbarTitle();
+}
+
+// ─── GLOBAL EVENT BINDINGS ───────────────────────────────────────────────
+function bindGlobalEvents() {
+  // Component-dispatched navigation events
+  document.addEventListener('navigate', (e) => {
+    const { to, conceptId } = e.detail;
+    if (conceptId) openConcept(conceptId);
+    else showView(to);
+  });
+
+  // Bookmark toggled → refresh dashboard stats
+  document.addEventListener('bookmarkToggled', () => renderDashboard());
+
+  // Quiz answered → refresh dashboard quick stats
+  document.addEventListener('quizAnswered', () => {
+    renderDashboard();
+    renderProgressView();
+  });
+
+  // Search input — debounced
+  const searchInput = document.getElementById('search-input');
+  searchInput?.addEventListener('input', (e) => {
+    clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = setTimeout(() => handleSearch(e.target.value), 200);
+  });
+
+  // Chat input: Enter key sends
+  const chatInput = document.getElementById('chat-input');
+  chatInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendChat();
+    }
+    // Auto-grow textarea
+    chatInput.style.height = 'auto';
+    chatInput.style.height = Math.min(chatInput.scrollHeight, 120) + 'px';
+  });
+
+  // Filter buttons in practice
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPractice(btn.dataset.filter);
+    });
+  });
+
+  // Revision cards
+  document.getElementById('btn-flashcards')?.addEventListener('click', renderFlashcards);
+  document.getElementById('btn-summary')?.addEventListener('click', renderSummary);
+  document.getElementById('btn-formulas')?.addEventListener('click', renderFormulas);
+
+  // Bottom nav items
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.addEventListener('click', () => showView(btn.dataset.view));
+  });
+
+  // AI chat send button
+  document.getElementById('btn-chat-send')?.addEventListener('click', sendChat);
+
+  // Quick prompt chips
+  document.querySelectorAll('.quick-prompt').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const chatInput = document.getElementById('chat-input');
+      if (chatInput) {
+        chatInput.value = chip.dataset.prompt;
+        sendChat();
+      }
+    });
+  });
+}
+
+// ─── VIEW ROUTING ────────────────────────────────────────────────────────
+const ALL_VIEWS = ['view-dashboard', 'view-learn', 'view-concept', 'view-practice', 'view-revision', 'view-chat', 'view-progress'];
+
+// Map each view to its bottom nav button dataset.view value
+const NAV_MAP = {
+  'view-dashboard': 'view-dashboard',
+  'view-learn': 'view-learn',
+  'view-concept': 'view-learn',  // keep "Learn" active during concept
+  'view-practice': 'view-practice',
+  'view-revision': 'view-revision',
+  'view-chat': 'view-chat',
+  'view-progress': null,  // accessed from topbar icon
+};
+
+function showView(id) {
+  if (!ALL_VIEWS.includes(id)) return;
+
+  previousView = currentView;
+  currentView = id;
+
+  // Toggle view visibility
+  ALL_VIEWS.forEach(v => {
+    document.getElementById(v)?.classList.toggle('active', v === id);
+  });
+
+  // Update bottom nav highlight
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.view === NAV_MAP[id]);
+  });
+
+  // Trigger view-specific refresh
+  if (id === 'view-progress') renderProgressView();
+  if (id === 'view-revision') {
+    // Reset revision content on re-entry so it shows card grid
+    document.getElementById('revision-content').innerHTML = '';
+  }
+  if (id === 'view-learn') renderConceptList(); // refresh done states
+
+  window.scrollTo(0, 0);
+}
+
+function updateTopbarTitle() {
+  const el = document.getElementById('topbar-chapter');
+  if (el) el.textContent = `${chapterData.subject} · ${chapterData.class}`;
+
+  const logo = document.getElementById('topbar-subject');
+  if (logo) logo.textContent = chapterData.subject?.split(' ')[0]?.toLowerCase() || 'bio';
+}
+
+// ─── DASHBOARD ───────────────────────────────────────────────────────────
+function renderDashboard() {
+  const doneConcepts = progress.getCompletedCount();
+  const total = chapterData.concepts.length;
+  const pct = Math.round((doneConcepts / total) * 100);
+  const stats = progress.getSummary();
+
+  // Hero section
+  document.getElementById('dash-done-count').textContent = doneConcepts;
+  document.getElementById('dash-pct').textContent = pct + '%';
+  document.getElementById('dash-fill').style.width = pct + '%';
+
+  // Quick stats row
+  document.getElementById('qs-streak').textContent = stats.streak;
+  document.getElementById('qs-quiz').textContent = stats.quizStats.totalCorrect;
+  document.getElementById('qs-bookmarks').textContent = stats.bookmarks;
+  document.getElementById('qs-accuracy').textContent = stats.quizStats.accuracy + '%';
+
+  // Landmarks
+  const ll = document.getElementById('landmark-list');
+  if (!ll) return;
+  ll.innerHTML = '';
+
+  chapterData.landmarks.forEach(lm => {
+    const lmProgress = progress.getLandmarkProgress(lm, chapterData.concepts);
+    const card = document.createElement('div');
+    card.className = `landmark-card ${lmProgress.isComplete ? 'completed' : lmProgress.completed > 0 ? 'active-lm' : ''}`;
+    card.onclick = () => openLandmarkModal(lm.id);
+
+    const badge = lmProgress.isComplete
+      ? `<div class="landmark-badge badge-done">✓ Done</div>`
+      : lmProgress.completed > 0
+      ? `<div class="landmark-badge badge-active">${lmProgress.completed}/${lmProgress.total}</div>`
+      : `<div class="landmark-badge badge-locked">Locked</div>`;
+
+    card.innerHTML = `
+      <div class="landmark-icon">${lm.icon}</div>
+      <div class="landmark-info">
+        <div class="landmark-name">${lm.name}</div>
+        <div class="landmark-sub">
+          <div class="lm-progress-bar">
+            <div class="lm-progress-fill" style="width:${lmProgress.percentage}%"></div>
+          </div>
+          <span>${lmProgress.completed}/${lmProgress.total} concepts</span>
+        </div>
+      </div>
+      ${badge}
+    `;
+    ll.appendChild(card);
+  });
+}
+
+// ─── "CONTINUE LEARNING" ──────────────────────────────────────────────────
+window.continueLearning = function () {
+  // Find the first incomplete concept
+  const next = chapterData.concepts.find(c => !progress.isConceptDone(c.id));
+  openConcept(next ? next.id : chapterData.concepts[0].id);
+};
+
+// ─── CONCEPT LIST (Learn view) ────────────────────────────────────────────
+function renderConceptList() {
+  const container = document.getElementById('concept-list');
+  if (!container) return;
+  container.innerHTML = '';
+
+  chapterData.landmarks.forEach(lm => {
+    // Landmark group header
+    const header = document.createElement('div');
+    header.className = 'concept-group-header';
+    const lmProg = progress.getLandmarkProgress(lm, chapterData.concepts);
+    header.innerHTML = `
+      <div class="cgh-left">
+        <span class="cgh-icon">${lm.icon}</span>
+        <span class="cgh-name">${lm.name}</span>
+      </div>
+      <span class="cgh-count">${lmProg.completed}/${lmProg.total}</span>
+    `;
+    container.appendChild(header);
+
+    // Concepts in this landmark
+    chapterData.concepts.filter(c => c.landmark === lm.id).forEach(c => {
+      const done = progress.isConceptDone(c.id);
+      const isExam = (c.tags || []).includes('exam-important');
+      const item = document.createElement('div');
+      item.className = `concept-list-item ${done ? 'done' : ''}`;
+      item.onclick = () => openConcept(c.id);
+
+      item.innerHTML = `
+        <div class="cli-num ${done ? 'done' : ''}">${c.id}</div>
+        <div class="cli-info">
+          <div class="cli-name">
+            ${c.title}
+            ${isExam ? '<span class="exam-star">⭐</span>' : ''}
+          </div>
+          <div class="cli-sub">${c.subtitle.slice(0, 55)}${c.subtitle.length > 55 ? '…' : ''}</div>
+        </div>
+        <div class="cli-right">
+          ${done ? '<span class="cli-tick">✓</span>' : `<span class="cli-time">${c.estimatedMinutes}m</span>`}
+        </div>
+      `;
+      container.appendChild(item);
+    });
+  });
+}
+
+// ─── CONCEPT VIEWER ───────────────────────────────────────────────────────
+function openConcept(conceptId, fromView) {
+  const concept = chapterData.concepts.find(c => c.id === conceptId);
+  if (!concept) return;
+
+  if (fromView) previousView = fromView;
+
+  // Update chat context so AI gives relevant answers
+  chatAssistant.setCurrentConcept(conceptId);
+
+  // Render concept content
+  conceptViewer.render(
+    concept,
+    (prevId) => openConcept(prevId),
+    (nextId) => openConcept(nextId),
+    (doneId, nextId) => markConceptDone(doneId, nextId)
+  );
+
+  // Inject quiz AFTER concept renders (quiz-mount placeholder exists now)
+  const quizMount = document.getElementById('quiz-mount');
+  if (quizMount) {
+    const quizEl = quizEngine.render(concept);
+    if (quizEl) quizMount.appendChild(quizEl);
+  }
+
+  showView('view-concept');
+}
+
+function markConceptDone(conceptId, nextConceptId) {
+  const wasNew = progress.markConceptDone(conceptId);
+
+  if (wasNew) {
+    // Check if this completed a landmark
+    const concept = chapterData.concepts.find(c => c.id === conceptId);
+    const lm = chapterData.landmarks.find(l => l.id === concept.landmark);
+    const lmProg = progress.getLandmarkProgress(lm, chapterData.concepts);
+    const landmarkJustDone = lmProg.isComplete;
+
+    showCompletionOverlay(concept.title, lm, landmarkJustDone, nextConceptId);
+  } else {
+    // Already done — just navigate to next
+    if (nextConceptId) openConcept(nextConceptId);
+    else showView('view-dashboard');
+  }
+
+  // Swap the button in the concept footer
+  conceptViewer.swapDoneToNext(nextConceptId);
+
+  // Refresh ancillary views
+  renderDashboard();
+  renderProgressView();
+}
+
+// ─── COMPLETION OVERLAY ───────────────────────────────────────────────────
+let _pendingNextConcept = null;
+
+function showCompletionOverlay(conceptTitle, landmark, landmarkDone, nextConceptId) {
+  _pendingNextConcept = nextConceptId;
+
+  const overlay = document.getElementById('completion-overlay');
+  const emoji = document.getElementById('comp-emoji');
+  const title = document.getElementById('comp-title');
+  const sub = document.getElementById('comp-sub');
+
+  if (landmarkDone) {
+    emoji.textContent = '🏆';
+    title.textContent = `${landmark.icon} Landmark Complete!`;
+    sub.textContent = `You've mastered "${landmark.name}"!`;
+  } else {
+    emoji.textContent = '🎉';
+    title.textContent = 'Concept Mastered!';
+    sub.textContent = `"${conceptTitle}" — keep going!`;
+  }
+
+  overlay.classList.add('show');
+}
+
+window.closeCompletion = function () {
+  document.getElementById('completion-overlay').classList.remove('show');
+  if (_pendingNextConcept) openConcept(_pendingNextConcept);
+  else showView('view-dashboard');
+  _pendingNextConcept = null;
+};
+
+// ─── LANDMARK MODAL ───────────────────────────────────────────────────────
+function openLandmarkModal(lmId) {
+  const lm = chapterData.landmarks.find(l => l.id === lmId);
+  const lmConcepts = chapterData.concepts.filter(c => c.landmark === lmId);
+  const lmProg = progress.getLandmarkProgress(lm, chapterData.concepts);
+
+  const content = document.getElementById('lm-modal-content');
+  content.innerHTML = `
+    <div class="modal-title">${lm.icon} ${lm.name}</div>
+    <div class="modal-sub">${lm.description}</div>
+    <div class="progress-section" style="margin-bottom:20px">
+      <div class="progress-label"><span>${lmProg.completed}/${lmProg.total} concepts</span><span>${lmProg.percentage}%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${lmProg.percentage}%"></div></div>
+    </div>
+    ${lmConcepts.map(c => {
+      const done = progress.isConceptDone(c.id);
+      const isExam = (c.tags || []).includes('exam-important');
+      return `
+        <div class="concept-list-item ${done ? 'done' : ''}" onclick="closeLMModal();openConceptFromModal(${c.id})">
+          <div class="cli-num ${done ? 'done' : ''}">${c.id}</div>
+          <div class="cli-info">
+            <div class="cli-name">${c.title} ${isExam ? '⭐' : ''}</div>
+            <div class="cli-sub">${c.subtitle.slice(0, 45)}…</div>
+          </div>
+          <div class="cli-right">${done ? '<span class="cli-tick">✓</span>' : '→'}</div>
+        </div>
+      `;
+    }).join('')}
+    <button class="btn-primary" style="width:100%;margin-top:16px" onclick="closeLMModal();startLandmark(${lmId})">
+      ${lmProg.isComplete ? '🔄 Review Landmark' : '▶ Continue Landmark'}
+    </button>
+  `;
+
+  document.getElementById('lm-modal').classList.add('show');
+}
+
+window.openConceptFromModal = function (id) { openConcept(id, 'view-dashboard'); };
+window.startLandmark = function (lmId) {
+  const lmConcepts = chapterData.concepts.filter(c => c.landmark === lmId);
+  const nextIncomplete = lmConcepts.find(c => !progress.isConceptDone(c.id));
+  openConcept((nextIncomplete || lmConcepts[0]).id, 'view-dashboard');
+};
+window.closeLMModal = function (e) {
+  if (!e || e.target === document.getElementById('lm-modal')) {
+    document.getElementById('lm-modal').classList.remove('show');
+  }
+};
+
+// ─── SEARCH SYSTEM ────────────────────────────────────────────────────────
+function handleSearch(query) {
+  const resultsEl = document.getElementById('search-results');
+  if (!resultsEl) return;
+
+  if (!query.trim()) {
+    resultsEl.innerHTML = '';
+    resultsEl.classList.remove('active');
+    return;
+  }
+
+  const q = query.toLowerCase();
+
+  // Search concept titles, subtitles, keywords, and content body
+  const matches = chapterData.concepts.filter(c => {
+    return (
+      c.title.toLowerCase().includes(q) ||
+      c.subtitle.toLowerCase().includes(q) ||
+      (c.keywords || []).some(kw => kw.toLowerCase().includes(q)) ||
+      c.content.toLowerCase().includes(q)
+    );
+  });
+
+  if (matches.length === 0) {
+    resultsEl.innerHTML = `<div class="search-empty">No results for "<em>${query}</em>"</div>`;
+    resultsEl.classList.add('active');
+    return;
+  }
+
+  resultsEl.innerHTML = matches.slice(0, 6).map(c => {
+    const lm = chapterData.landmarks.find(l => l.id === c.landmark);
+    const done = progress.isConceptDone(c.id);
+    // Extract a snippet around the matched keyword
+    const snippet = _getSnippet(c.content, q);
+    return `
+      <div class="search-result" onclick="closeSearch();openConcept(${c.id})">
+        <div class="sr-icon">${done ? '✓' : lm.icon}</div>
+        <div class="sr-info">
+          <div class="sr-title">${_highlight(c.title, q)}</div>
+          <div class="sr-snippet">${snippet}</div>
+          <div class="sr-meta">${lm.name}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  resultsEl.classList.add('active');
+}
+
+function _getSnippet(text, query) {
+  const clean = text.replace(/\*\*/g, '').replace(/\*/g, '');
+  const idx = clean.toLowerCase().indexOf(query.toLowerCase());
+  if (idx === -1) return clean.slice(0, 70) + '…';
+  const start = Math.max(0, idx - 30);
+  const end = Math.min(clean.length, idx + query.length + 50);
+  return (start > 0 ? '…' : '') + _highlight(clean.slice(start, end), query) + (end < clean.length ? '…' : '');
+}
+
+function _highlight(text, query) {
+  if (!query) return text;
+  const regex = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+  return text.replace(regex, '<mark>$1</mark>');
+}
+
+window.closeSearch = function () {
+  document.getElementById('search-input').value = '';
+  const resultsEl = document.getElementById('search-results');
+  if (resultsEl) { resultsEl.innerHTML = ''; resultsEl.classList.remove('active'); }
+};
+
+// ─── PRACTICE VIEW ────────────────────────────────────────────────────────
+let currentPracticeFilter = 'all';
+
+function renderPractice(filter = 'all') {
+  currentPracticeFilter = filter;
+  const container = document.getElementById('pq-list');
+  if (!container) return;
+
+  let questions = chapterData.practiceQuestions;
+
+  // Apply filter
+  if (filter === 'mcq') questions = questions.filter(q => q.type === 'mcq');
+  else if (filter === 'short') questions = questions.filter(q => q.type === 'short');
+  else if (filter === 'long') questions = questions.filter(q => q.type === 'long');
+  else if (filter === 'exam') questions = questions.filter(q => q.isExamTip);
+  else if (filter === 'retry') {
+    // Show adaptive retry section
+    container.innerHTML = '';
+    const retryEl = quizEngine.renderRetryQuiz(chapterData.concepts);
+    if (retryEl) container.appendChild(retryEl);
+    else container.innerHTML = `<div class="empty-state"><div class="empty-icon">✅</div>No questions in your retry queue — great work!</div>`;
+    return;
+  }
+
+  window.__practiceQuestions = questions; // stored for MCQ answer checking
+
+  container.innerHTML = questions.map((q, i) => {
+    const typeLabel = { mcq: 'MCQ', short: 'Short Answer', long: 'Long Answer' }[q.type] || q.type;
+    const typeClass = { mcq: 'type-mcq', short: 'type-short', long: 'type-long' }[q.type] || 'type-short';
+
+    const mcqHtml = q.type === 'mcq' ? `
+      <div class="quiz-options pq-options">
+        ${q.options.map((opt, oi) => `
+          <button class="quiz-option" data-index="${oi}"
+            onclick="checkPracticeQ(${i}, ${oi}, ${q.correct})">
+            ${opt}
+          </button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="pqfb-${i}"></div>
+    ` : `
+      <button class="pq-show-ans" onclick="togglePQAnswer(this, 'pqans-${i}')">Show Answer</button>
+      <div class="pq-answer" id="pqans-${i}">${q.answer}</div>
+    `;
+
+    return `
+      <div class="pq-card">
+        <div class="pq-meta">
+          <span class="pq-type ${typeClass}">${typeLabel}</span>
+          <span class="pq-marks">${q.marks} mark${q.marks > 1 ? 's' : ''}</span>
+          ${q.isExamTip ? '<span class="exam-badge" style="font-size:10px">⭐ Exam Tip</span>' : ''}
+        </div>
+        <div class="pq-question">${q.question}</div>
+        ${mcqHtml}
+      </div>
+    `;
+  }).join('');
+}
+
+window.checkPracticeQ = function (idx, selected, correct) {
+  const questions = window.__practiceQuestions || [];
+  const q = questions[idx];
+  if (!q) return;
+
+  const optBtns = document.querySelectorAll(`.pq-card:nth-child(${idx + 1}) .quiz-option`);
+  optBtns.forEach(btn => {
+    btn.disabled = true;
+    const oi = parseInt(btn.dataset.index);
+    if (oi === correct) btn.classList.add('correct');
+    else if (oi === selected && selected !== correct) btn.classList.add('wrong');
+  });
+
+  const fb = document.getElementById(`pqfb-${idx}`);
+  if (fb) {
+    const isCorrect = selected === correct;
+    fb.className = `quiz-feedback show ${isCorrect ? 'correct' : 'wrong'}`;
+    fb.innerHTML = `<span class="fb-icon">${isCorrect ? '✓' : '✗'}</span> ${isCorrect ? 'Correct! ' : 'Incorrect. '}${q.answer}`;
+  }
+};
+
+window.togglePQAnswer = function (btn, answerId) {
+  const ansEl = document.getElementById(answerId);
+  if (!ansEl) return;
+  const showing = ansEl.classList.contains('show');
+  ansEl.classList.toggle('show', !showing);
+  btn.textContent = showing ? 'Show Answer' : 'Hide Answer';
+};
+
+// ─── REVISION VIEW ────────────────────────────────────────────────────────
+let fcIndex = 0;
+
+function renderFlashcards() {
+  fcIndex = 0;
+  _drawFlashcard();
+}
+
+function _drawFlashcard() {
+  const cards = chapterData.flashcards;
+  const card = cards[fcIndex];
+  const el = document.getElementById('revision-content');
+  el.innerHTML = `
+    <h3 class="rev-section-title">Flashcards <span style="color:var(--text3);font-weight:400">${fcIndex + 1}/${cards.length}</span></h3>
+    <p class="fc-hint">Tap card to reveal the answer</p>
+    <div class="flashcard-container">
+      <div class="flashcard" id="fc" onclick="this.classList.toggle('flipped')">
+        <div class="flashcard-face flashcard-front">
+          <div class="fc-label">Question</div>
+          <div class="fc-q">${card.front}</div>
+        </div>
+        <div class="flashcard-face flashcard-back">
+          <div class="fc-a">${card.back.replace(/\n/g, '<br>')}</div>
+        </div>
+      </div>
+    </div>
+    <div class="flashcard-nav">
+      <button onclick="fcNav(-1)" ${fcIndex === 0 ? 'disabled' : ''}>← Prev</button>
+      <button onclick="fcNav(1)" ${fcIndex === cards.length - 1 ? 'disabled' : ''}>Next →</button>
+    </div>
+  `;
+}
+
+window.fcNav = function (dir) {
+  const max = chapterData.flashcards.length - 1;
+  fcIndex = Math.max(0, Math.min(max, fcIndex + dir));
+  _drawFlashcard();
+};
+
+function renderSummary() {
+  const el = document.getElementById('revision-content');
+  el.innerHTML = `
+    <h3 class="rev-section-title">Chapter Summary</h3>
+    ${chapterData.landmarks.map(lm => `
+      <div class="card concept-section" style="margin-bottom:12px">
+        <div class="concept-section-title">${lm.icon} ${lm.name}</div>
+        <ul style="list-style:none;padding:0">
+          ${chapterData.concepts.filter(c => c.landmark === lm.id).map(c => `
+            <li style="padding:6px 0;border-bottom:1px solid var(--border);font-size:14px">
+              <strong>${c.title}</strong> — ${c.subtitle}
+            </li>`).join('')}
+        </ul>
+      </div>`).join('')}
+  `;
+}
+
+function renderFormulas() {
+  const formulas = [
+    { label: 'Photosynthesis', text: '6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O\n(Chlorophyll + Sunlight)' },
+    { label: 'Aerobic Respiration', text: 'C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 36–38 ATP' },
+    { label: 'Anaerobic — Yeast', text: 'Glucose → Ethanol + CO₂ + 2 ATP' },
+    { label: 'Anaerobic — Muscles', text: 'Glucose → Lactic Acid + 2 ATP' },
+    { label: 'Glycolysis (Cytoplasm)', text: 'Glucose (6C) → 2 Pyruvate (3C) + 2 ATP + NADH' },
+    { label: 'Normal Blood Pressure', text: '120/80 mm Hg (Systolic/Diastolic)' },
+    { label: 'Kidney Daily Filtration', text: '~180 L filtered → only 1–2 L excreted as urine' },
+  ];
+
+  const el = document.getElementById('revision-content');
+  el.innerHTML = `
+    <h3 class="rev-section-title">Key Reactions & Formulas</h3>
+    ${formulas.map(f => `
+      <div class="box-formula">
+        <div class="box-label">🧪 ${f.label}</div>
+        <div class="box-text">${f.text.replace(/\n/g, '<br>')}</div>
+      </div>`).join('')}
+  `;
+}
+
+// ─── PROGRESS VIEW ────────────────────────────────────────────────────────
+function renderProgressView() {
+  const total = chapterData.concepts.length;
+  const done = progress.getCompletedCount();
+  const pct = Math.round((done / total) * 100);
+  const quizStats = progress.getQuizStats();
+
+  // Circular progress ring
+  const r = 42;
+  const circumference = 2 * Math.PI * r;
+  const offset = circumference - (pct / 100) * circumference;
+  const fill = document.getElementById('circle-fill');
+  if (fill) fill.style.strokeDashoffset = offset;
+  const circLabel = document.getElementById('circle-pct');
+  if (circLabel) circLabel.textContent = pct + '%';
+
+  // Summary text
+  const summaryMessages = [
+    [0, 'Just getting started! 🚀'],
+    [25, 'Building momentum! 💪'],
+    [50, 'Halfway there! 🔥'],
+    [75, 'Almost done! ⚡'],
+    [100, 'Chapter Mastered! 🎓'],
+  ];
+  const msg = summaryMessages.reduce((acc, [threshold, text]) => pct >= threshold ? text : acc, summaryMessages[0][1]);
+  const progSummary = document.getElementById('prog-summary');
+  if (progSummary) progSummary.textContent = msg;
+
+  // Quiz stats
+  document.getElementById('prog-quiz-correct').textContent = quizStats.totalCorrect;
+  document.getElementById('prog-quiz-accuracy').textContent = quizStats.accuracy + '%';
+  document.getElementById('prog-retry-count').textContent = progress.getRetryQueue().length;
+
+  // Landmark milestone bars
+  const ml = document.getElementById('milestone-list');
+  if (!ml) return;
+  ml.innerHTML = '';
+  chapterData.landmarks.forEach(lm => {
+    const lmProg = progress.getLandmarkProgress(lm, chapterData.concepts);
+    const item = document.createElement('div');
+    item.className = 'milestone-item';
+    item.innerHTML = `
+      <div class="milestone-icon">${lm.icon}</div>
+      <div class="milestone-info">
+        <div class="milestone-name">${lm.name}</div>
+        <div class="milestone-bar"><div class="milestone-bar-fill" style="width:${lmProg.percentage}%"></div></div>
+      </div>
+      <div class="milestone-pct">${lmProg.completed}/${lmProg.total}</div>
+    `;
+    ml.appendChild(item);
+  });
+}
+
+// ─── AI CHAT ─────────────────────────────────────────────────────────────
+window.sendChat = function () {
+  const input = document.getElementById('chat-input');
+  const msg = input?.value.trim();
+  if (!msg) return;
+  input.value = '';
+  input.style.height = 'auto';
+  chatAssistant.ask(msg);
+};
+
+window.sendQuickPrompt = function (text) {
+  const input = document.getElementById('chat-input');
+  if (input) input.value = text;
+  window.sendChat();
+};
+
+// ─── EXPORT for HTML inline onclick compatibility ─────────────────────────
+window.showView = showView;
+window.openConcept = openConcept;
+window.openLandmarkModal = openLandmarkModal;
+window.renderFlashcards = renderFlashcards;
+window.renderSummary = renderSummary;
+window.renderFormulas = renderFormulas;
+
+</script>
+</body>
+</html>
